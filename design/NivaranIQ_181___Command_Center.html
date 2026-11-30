@@ -1,0 +1,1011 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NivaranIQ 181 — CM Helpline MP Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6ef848707e936c98===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'civic-indigo': '#2563EB',
+        'on-civic-indigo': '#FFFFFF',
+        'civic-indigo-tint': '#EEF0FF',
+        'on-civic-indigo-tint': '#002A78',
+        'slate-navy': '#0F172A',
+        'on-slate-navy': '#F8FAFC',
+        'slate-navy-muted': '#1E293B',
+        'on-slate-navy-muted': '#CBD5E1',
+        'emerald-safe': '#059669',
+        'emerald-tint': '#ECFDF5',
+        'on-emerald-tint': '#005137',
+        'emerald-solid': '#047857',
+        'on-emerald-solid': '#FFFFFF',
+        'amber-warn': '#D97706',
+        'amber-tint': '#FFFBEB',
+        'on-amber-tint': '#6E3900',
+        'crimson-risk': '#DC2626',
+        'on-crimson-risk': '#FFFFFF',
+        'crimson-tint': '#FEF2F2',
+        'on-crimson-tint': '#93000B',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-muted': '#475569',
+        'light-on-surface-subtle': '#627188',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'devanagari': ['"Noto Sans Devanagari"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-kpi': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'devanagari-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hotspot-pulse { animation: none; }
+    }
+    dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TOP HEADER BAR (64px, full width, deep slate-navy) -->
+    <header class="sticky top-0 z-30 h-16 bg-slate-navy text-on-slate-navy border-b border-slate-navy-muted px-lg flex items-center justify-between gap-md shrink-0">
+      <!-- Left: Brand + Pilot Badge -->
+      <div class="flex items-center gap-md shrink-0">
+        <div class="flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-sm bg-civic-indigo flex items-center justify-center text-on-civic-indigo shrink-0">
+            <i data-lucide="droplets" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span class="font-headline text-title-md text-on-slate-navy tracking-tight" data-design-text-token="title-md">NivaranIQ 181</span>
+        </div>
+        <span class="hidden 2xl:inline-flex items-center px-sm py-xs rounded-full bg-slate-navy-muted text-on-slate-navy-muted font-label text-label-sm border border-slate-navy-muted" data-design-text-token="label-sm">
+          CM Helpline MP • PHE Pilot (5 Districts)
+        </span>
+      </div>
+
+      <!-- Center: District Filter Pills + Bilingual Search -->
+      <div class="flex items-center gap-md flex-1 max-w-2xl justify-center min-w-0">
+        <nav aria-label="District quick filter" class="hidden xl:flex items-center gap-xs bg-slate-navy-muted p-xs rounded-sm shrink-0">
+          <button type="button" data-district="All" class="district-pill px-sm py-xs rounded-xs font-label text-label-sm bg-civic-indigo text-on-civic-indigo transition-colors duration-state-change">All 5 Districts</button>
+          <button type="button" data-district="Bhopal" class="district-pill px-sm py-xs rounded-xs font-label text-label-sm text-on-slate-navy-muted hover:text-on-slate-navy transition-colors duration-state-change">Bhopal</button>
+          <button type="button" data-district="Indore" class="district-pill px-sm py-xs rounded-xs font-label text-label-sm text-on-slate-navy-muted hover:text-on-slate-navy transition-colors duration-state-change">Indore</button>
+          <button type="button" data-district="Gwalior" class="district-pill px-sm py-xs rounded-xs font-label text-label-sm text-on-slate-navy-muted hover:text-on-slate-navy transition-colors duration-state-change">Gwalior</button>
+          <button type="button" data-district="Jabalpur" class="district-pill px-sm py-xs rounded-xs font-label text-label-sm text-on-slate-navy-muted hover:text-on-slate-navy transition-colors duration-state-change">Jabalpur</button>
+          <button type="button" data-district="Ujjain" class="district-pill px-sm py-xs rounded-xs font-label text-label-sm text-on-slate-navy-muted hover:text-on-slate-navy transition-colors duration-state-change">Ujjain</button>
+        </nav>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center flex-1 min-w-0 max-w-xs">
+          <span class="sr-only">Search ward, root cause, or Hindi/English keyword</span>
+          <span class="absolute left-sm text-on-slate-navy-muted pointer-events-none" aria-hidden="true">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </span>
+          <input id="globalSearchInput" type="search" placeholder="Search ward, root cause, or Hindi/English..." class="w-full rounded-sm border border-slate-navy-muted bg-slate-navy-muted pl-3xl pr-sm py-xs font-body text-body-sm text-on-slate-navy placeholder:text-on-slate-navy-muted focus:border-civic-indigo focus:ring-1 focus:ring-civic-indigo focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Right: Zero-PII Guardrail + Language Toggle + Simulate CTA -->
+      <div class="flex items-center gap-sm shrink-0">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="hidden lg:inline-flex items-center gap-xs px-md py-xs rounded-full bg-emerald-tint text-on-emerald-tint font-label text-label-sm">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" data-i18n="guardrail">Zero-PII Guardrail Active</span>
+        </span>
+
+        <div class="inline-flex items-center rounded-sm bg-slate-navy-muted p-xs border border-slate-navy-muted" role="group" aria-label="Language toggle">
+          <button type="button" id="langEnBtn" class="px-sm py-xs rounded-xs font-label text-label-sm bg-civic-indigo text-on-civic-indigo transition-colors duration-state-change">EN</button>
+          <button type="button" id="langHiBtn" class="px-sm py-xs rounded-xs font-devanagari text-label-sm text-on-slate-navy-muted hover:text-on-slate-navy transition-colors duration-state-change">हिंदी</button>
+        </div>
+
+        <button id="openSimulateModalBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded-sm bg-civic-indigo text-on-civic-indigo hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo focus-visible:ring-offset-2 transition-colors duration-state-change">
+          <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md" data-design-text-token="label-md" data-i18n="simulateBtn">Simulate 181 Complaint</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BODY SHELL: Collapsible Left Rail + Main Analytical Workspace -->
+    <div class="flex flex-1 min-h-0">
+
+      <!-- LEFT NAVIGATION RAIL (collapsible 64px–224px) -->
+      <aside id="leftNavRail" class="w-56 bg-slate-navy text-on-slate-navy border-r border-slate-navy-muted flex flex-col justify-between py-lg px-sm shrink-0 transition-colors duration-state-change">
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <a href="#command-center" class="nav-item flex items-center gap-md px-md py-sm rounded-sm bg-civic-indigo text-on-civic-indigo font-label text-label-md">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-md" data-design-text-token="label-md" data-i18n="navCommand">Command Center</span>
+          </a>
+          <a href="#clusters" class="nav-item flex items-center gap-md px-md py-sm rounded-sm text-on-slate-navy-muted hover:bg-slate-navy-muted hover:text-on-slate-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="git-fork" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-md" data-design-text-token="label-md" data-i18n="navClusters">Root-Cause Clusters</span>
+          </a>
+          <a href="#hollow-audit" class="nav-item flex items-center gap-md px-md py-sm rounded-sm text-on-slate-navy-muted hover:bg-slate-navy-muted hover:text-on-slate-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-md" data-design-text-token="label-md" data-i18n="navAudit">Hollow-Closure Audit</span>
+          </a>
+          <a href="#trend-alerts" class="nav-item flex items-center gap-md px-md py-sm rounded-sm text-on-slate-navy-muted hover:bg-slate-navy-muted hover:text-on-slate-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="trending-up" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-md" data-design-text-token="label-md" data-i18n="navTrends">Trend Alerts</span>
+          </a>
+          <a href="#officer-actions" class="nav-item flex items-center gap-md px-md py-sm rounded-sm text-on-slate-navy-muted hover:bg-slate-navy-muted hover:text-on-slate-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-md" data-design-text-token="label-md" data-i18n="navActions">Officer Actions</span>
+          </a>
+          <a href="#governance" class="nav-item flex items-center gap-md px-md py-sm rounded-sm text-on-slate-navy-muted hover:bg-slate-navy-muted hover:text-on-slate-navy font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-md" data-design-text-token="label-md" data-i18n="navGovernance">Governance &amp; Audit</span>
+          </a>
+        </nav>
+
+        <div class="pt-lg border-t border-slate-navy-muted flex flex-col gap-sm">
+          <div class="nav-label px-sm py-xs rounded-full bg-slate-navy-muted border border-slate-navy-muted text-on-slate-navy-muted font-label text-label-sm flex items-center gap-xs" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-safe shrink-0"></span>
+            <span>Demo • Synthetic MP Data</span>
+          </div>
+          <button id="toggleRailBtn" type="button" class="min-h-11 flex items-center gap-md px-md py-sm rounded-sm text-on-slate-navy-muted hover:bg-slate-navy-muted hover:text-on-slate-navy font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo transition-colors duration-state-change" aria-label="Toggle navigation rail">
+            <i data-lucide="panel-left-close" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="nav-label font-label text-label-sm" data-design-text-token="label-sm">Collapse Rail</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="flex-1 min-w-0 p-xl flex flex-col gap-xl">
+
+        <!-- TOP KPI METRIC STRIP (5 equal-width horizontal cards) -->
+        <section aria-label="Pilot KPI telemetry" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-muted" data-design-text-token="label-md" data-i18n="kpi1Title">Classification F1</h2>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-display text-display-kpi text-light-on-surface tabular-nums" data-design-text-token="display-kpi">94.2%</p>
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none" aria-hidden="true" class="shrink-0">
+                <polyline points="2,13 9,11 16,12 23,7 30,5 34,2" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <span class="inline-flex w-fit px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+1.8%</span>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-muted" data-design-text-token="label-md" data-i18n="kpi2Title">Root-Cause Acceptance</h2>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-display text-display-kpi text-light-on-surface tabular-nums" data-design-text-token="display-kpi">87.0%</p>
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none" aria-hidden="true" class="shrink-0">
+                <polyline points="2,12 9,10 16,8 23,9 30,5 34,4" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <span class="inline-flex w-fit px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Officer verified</span>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-muted" data-design-text-token="label-md" data-i18n="kpi3Title">Repeat Complaint Rate</h2>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-display text-display-kpi text-light-on-surface tabular-nums" data-design-text-token="display-kpi">14.8%</p>
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none" aria-hidden="true" class="shrink-0">
+                <polyline points="2,3 9,5 16,7 23,10 30,12 34,14" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <span class="inline-flex w-fit items-center gap-xs px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              <i data-lucide="trending-down" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              -6.4%
+            </span>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-muted" data-design-text-token="label-md" data-i18n="kpi4Title">Issue Detection Speed</h2>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-display text-display-kpi text-light-on-surface tabular-nums" data-design-text-token="display-kpi">3.2 hrs</p>
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none" aria-hidden="true" class="shrink-0">
+                <polyline points="2,3 9,5 16,8 23,11 30,13 34,14" stroke="#2563EB" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <span class="inline-flex w-fit px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">vs 4.5d baseline</span>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <h2 class="font-label text-label-md text-light-on-surface-muted" data-design-text-token="label-md" data-i18n="kpi5Title">Action Closure Rate</h2>
+            <div class="flex items-center justify-between gap-xs">
+              <p class="font-display text-display-kpi text-light-on-surface tabular-nums" data-design-text-token="display-kpi">78.5%</p>
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none" aria-hidden="true" class="shrink-0">
+                <polyline points="2,13 9,12 16,9 23,8 30,5 34,3" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              </svg>
+            </div>
+            <span class="inline-flex w-fit px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">19 of 24 plans closed</span>
+          </article>
+        </section>
+
+        <!-- MAIN WORKSPACE: 3-COLUMN SPLIT GRID (40% / 30% / 30%) -->
+        <div class="grid grid-cols-1 lg:grid-cols-10 gap-xl items-start flex-1">
+
+          <!-- LEFT COLUMN (40% = 4 cols) — Geospatial Hotspot Map & Hollow-Closure Radar -->
+          <section class="lg:col-span-4 flex flex-col gap-lg">
+            <!-- Top Card: Interactive Map of Madhya Pradesh -->
+            <article class="bg-light-surface-card border border-light-outline rounded-lg p-xl shadow-sm flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-sm">
+                <div>
+                  <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="mapTitle">Geospatial Hotspot Radar</h2>
+                  <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">Madhya Pradesh • 5-District PHE Pilot</p>
+                </div>
+                <div class="flex items-center gap-xs" aria-label="Map zoom controls">
+                  <button type="button" id="zoomInBtn" class="w-11 h-11 rounded-sm border border-light-outline bg-light-surface-card text-light-on-surface-muted hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo inline-flex items-center justify-center" aria-label="Zoom in map">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" id="zoomOutBtn" class="w-11 h-11 rounded-sm border border-light-outline bg-light-surface-card text-light-on-surface-muted hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo inline-flex items-center justify-center" aria-label="Zoom out map">
+                    <i data-lucide="minus" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" id="zoomResetBtn" class="w-11 h-11 rounded-sm border border-light-outline bg-light-surface-card text-light-on-surface-muted hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo inline-flex items-center justify-center" aria-label="Reset map view">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Interactive SVG Map of MP -->
+              <div class="relative rounded-sm border border-light-outline bg-light-surface overflow-hidden">
+                <svg id="mpMapSvg" viewBox="0 0 520 340" class="w-full h-auto block transition-transform duration-surface-enter" role="img" aria-label="Madhya Pradesh 5-district water supply hotspot map">
+                  <defs>
+                    <pattern id="mapGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2E8F0" stroke-width="0.75"></path>
+                    </pattern>
+                  </defs>
+                  <rect width="520" height="340" fill="url(#mapGrid)"></rect>
+
+                  <!-- Stylized Madhya Pradesh State Boundary -->
+                  <path d="M 245,32 L 285,38 L 302,75 L 348,88 L 392,78 L 435,95 L 468,128 L 488,168 L 452,202 L 422,238 L 368,262 L 320,275 L 278,265 L 222,272 L 165,288 L 112,278 L 72,248 L 58,205 L 88,170 L 122,155 L 145,112 L 195,95 L 228,62 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round"></path>
+
+                  <!-- District Corridor Lines -->
+                  <path d="M 272,66 L 235,172 L 142,208 M 142,208 L 124,174 M 235,172 L 378,195" fill="none" stroke="#E2E8F0" stroke-width="1.25" stroke-dasharray="4 4"></path>
+
+                  <!-- Gwalior Severity Rings (Critical Repeat Hotspot - Crimson) -->
+                  <g class="map-marker cursor-pointer" data-district="Gwalior" transform="translate(272, 68)">
+                    <circle r="24" fill="#DC2626" fill-opacity="0.12" stroke="#DC2626" stroke-opacity="0.35" stroke-width="1" class="hotspot-pulse"></circle>
+                    <circle r="14" fill="#DC2626" fill-opacity="0.22" stroke="#DC2626" stroke-opacity="0.5" stroke-width="1"></circle>
+                    <circle r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <text x="16" y="4" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Gwalior</text>
+                  </g>
+
+                  <!-- Bhopal Severity Rings (Critical Repeat Cluster - Crimson) -->
+                  <g class="map-marker cursor-pointer" data-district="Bhopal" transform="translate(235, 172)">
+                    <circle r="30" fill="#DC2626" fill-opacity="0.14" stroke="#DC2626" stroke-opacity="0.4" stroke-width="1" class="hotspot-pulse"></circle>
+                    <circle r="18" fill="#DC2626" fill-opacity="0.24" stroke="#DC2626" stroke-opacity="0.6" stroke-width="1"></circle>
+                    <circle r="7" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <text x="-48" y="4" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Bhopal</text>
+                  </g>
+
+                  <!-- Floating Mini-Tooltip on Bhopal Ward 12 -->
+                  <g transform="translate(248, 128)" pointer-events="none">
+                    <rect x="0" y="0" width="188" height="36" rx="6" fill="#0F172A"></rect>
+                    <text x="10" y="15" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#F8FAFC">Bhopal • Ward 12 Hotspot</text>
+                    <text x="10" y="28" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#FCA5A5">28 Repeat Tickets • +140% Spike</text>
+                  </g>
+
+                  <!-- Indore Severity Rings (Emerging Spike - Amber) -->
+                  <g class="map-marker cursor-pointer" data-district="Indore" transform="translate(142, 214)">
+                    <circle r="24" fill="#D97706" fill-opacity="0.12" stroke="#D97706" stroke-opacity="0.35" stroke-width="1" class="hotspot-pulse"></circle>
+                    <circle r="13" fill="#D97706" fill-opacity="0.22" stroke="#D97706" stroke-opacity="0.5" stroke-width="1"></circle>
+                    <circle r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <text x="16" y="4" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Indore</text>
+                    <text x="16" y="16" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#6E3900">Vijay Nagar • 19</text>
+                  </g>
+
+                  <!-- Ujjain Severity Rings (Intervention Active - Indigo) -->
+                  <g class="map-marker cursor-pointer" data-district="Ujjain" transform="translate(116, 168)">
+                    <circle r="20" fill="#2563EB" fill-opacity="0.12" stroke="#2563EB" stroke-opacity="0.35" stroke-width="1" class="hotspot-pulse"></circle>
+                    <circle r="11" fill="#2563EB" fill-opacity="0.20"></circle>
+                    <circle r="6" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <text x="-48" y="-10" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Ujjain</text>
+                  </g>
+
+                  <!-- Jabalpur Severity Rings (Stable - Emerald) -->
+                  <g class="map-marker cursor-pointer" data-district="Jabalpur" transform="translate(378, 195)">
+                    <circle r="20" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-opacity="0.35" stroke-width="1" class="hotspot-pulse"></circle>
+                    <circle r="11" fill="#059669" fill-opacity="0.20"></circle>
+                    <circle r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <text x="14" y="4" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Jabalpur</text>
+                    <text x="14" y="16" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#005137">Stable</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Map Legend -->
+              <div class="flex flex-wrap items-center gap-lg pt-xs">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-crimson-risk"></span>
+                  Critical Repeat Cluster
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-warn"></span>
+                  Emerging Spike
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-safe"></span>
+                  Stable
+                </span>
+              </div>
+            </article>
+
+            <!-- Bottom Card: HERO Hollow-Closure Detector -->
+            <article class="bg-light-surface-card border border-light-outline rounded-lg p-xl shadow-sm flex flex-col gap-md">
+              <header class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <i data-lucide="radar" class="w-4 h-4 text-crimson-risk shrink-0" aria-hidden="true"></i>
+                  <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="hollowTitle">Hollow-Closure Detector</h2>
+                </div>
+                <span class="inline-flex w-fit px-sm py-xs rounded-full bg-crimson-tint text-on-crimson-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">-28% Hollow-Closure Gap</span>
+              </header>
+
+              <!-- Stacked Comparison Bar -->
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between font-label text-label-md">
+                  <span class="text-light-on-surface-muted" data-design-text-token="label-md">Portal Raw Closure: 92%</span>
+                  <span class="text-on-emerald-tint tabular-nums font-label text-label-md" data-design-text-token="label-md">Verified Resolution: 64%</span>
+                </div>
+                <div class="relative w-full h-5 rounded-full bg-light-surface-subtle overflow-hidden border border-light-outline">
+                  <!-- Muted Slate Raw Portal Closure (92%) -->
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-light-outline-strong" style="width: 92%"></div>
+                  <!-- Crimson-to-Emerald Verified Resolution (64%) -->
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-crimson-risk to-emerald-safe" style="width: 64%"></div>
+                </div>
+              </div>
+
+              <!-- Amber Alert Callout + View Reopened Tickets Link -->
+              <div class="rounded-sm bg-amber-tint border border-light-outline p-md flex flex-col gap-sm">
+                <div class="flex items-start gap-sm">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-warn shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <p class="font-body text-body-md text-on-amber-tint text-pretty" data-design-text-token="body-md">
+                    28% of closed tickets in Bhopal Ward 12 &amp; Indore Zone 4 reopened within 14 days.
+                  </p>
+                </div>
+                <div class="flex justify-end">
+                  <button type="button" id="viewReopenedBtn" class="min-h-11 inline-flex items-center gap-xs font-label text-label-md text-civic-indigo hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo rounded-xs px-sm">
+                    <span>View Reopened Tickets →</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- MIDDLE COLUMN (30% = 3 cols) — Ranked Root-Cause Clusters -->
+          <section class="lg:col-span-3 flex flex-col gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="clustersTitle">Active Root-Cause Clusters (12)</h2>
+              </div>
+              <select aria-label="Sort clusters" class="min-h-11 w-full rounded-sm border border-light-outline bg-light-surface-card px-sm py-xs font-label text-label-sm text-light-on-surface focus:border-civic-indigo focus:ring-2 focus:ring-civic-indigo">
+                <option>Sort: Highest Repeat Risk</option>
+                <option>Sort: Fastest 48h Velocity</option>
+                <option>Sort: Most Linked Tickets</option>
+              </select>
+            </header>
+
+            <div id="clusterList" class="flex flex-col gap-md">
+              <!-- Cluster 1 (Selected by default: 2px #2563EB left bar + soft tint) -->
+              <div role="button" tabindex="0" data-cluster-id="cluster-1" data-district="Bhopal" data-component-id="card-interactive-active" data-component-type="card" data-component-variant="interactive" class="cluster-card bg-civic-indigo-tint border border-light-outline border-l-2 border-l-civic-indigo rounded-lg p-lg shadow-sm flex flex-col gap-sm cursor-pointer hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo transition-colors duration-state-change">
+                <h3 class="font-title text-title-sm text-light-on-surface text-balance" data-design-text-token="title-sm">Aging Distribution Valve Failure — Ward 12, Bhopal</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-card text-light-on-surface-muted font-label text-label-sm tabular-nums border border-light-outline" data-design-text-token="label-sm">28 Linked Tickets</span>
+                  <span class="px-sm py-xs rounded-full bg-crimson-tint text-on-crimson-tint font-label text-label-sm" data-design-text-token="label-sm">Hollow-Closure Risk: High</span>
+                </div>
+                <p class="font-devanagari text-body-md text-light-on-surface-muted text-pretty" data-design-text-token="body-md">पानी गंदा आ रहा है / Low pressure &amp; pipeline leak</p>
+                <div class="flex items-center justify-between pt-xs border-t border-light-outline">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-crimson-tint tabular-nums" data-design-text-token="label-sm">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    +140% in 48h
+                  </span>
+                  <span class="font-label text-label-sm text-civic-indigo" data-design-text-token="label-sm">Inspecting</span>
+                </div>
+              </div>
+
+              <!-- Cluster 2 -->
+              <div role="button" tabindex="0" data-cluster-id="cluster-2" data-district="Indore" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="cluster-card bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col gap-sm cursor-pointer hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo transition-colors duration-state-change">
+                <h3 class="font-title text-title-sm text-light-on-surface text-balance" data-design-text-token="title-sm">Overhead Tank Pump Tripping — Vijay Nagar, Indore</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">19 Linked Tickets</span>
+                  <span class="px-sm py-xs rounded-full bg-amber-tint text-on-amber-tint font-label text-label-sm" data-design-text-token="label-sm">Emerging Spike</span>
+                </div>
+                <p class="font-devanagari text-body-md text-light-on-surface-muted text-pretty" data-design-text-token="body-md">सुबह नल में प्रेशर कम है / Irregular OHT motor cycle</p>
+              </div>
+
+              <!-- Cluster 3 -->
+              <div role="button" tabindex="0" data-cluster-id="cluster-3" data-district="Gwalior" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="cluster-card bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col gap-sm cursor-pointer hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo transition-colors duration-state-change">
+                <h3 class="font-title text-title-sm text-light-on-surface text-balance" data-design-text-token="title-sm">Contaminated Borewell Line — Morar, Gwalior</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14 Linked Tickets</span>
+                  <span class="px-sm py-xs rounded-full bg-crimson-tint text-on-crimson-tint font-label text-label-sm" data-design-text-token="label-sm">Repeat Hotspot</span>
+                </div>
+                <p class="font-devanagari text-body-md text-light-on-surface-muted text-pretty" data-design-text-token="body-md">बोरवेल से बदबूदार पानी / Turbidity &amp; sewer seepage</p>
+              </div>
+
+              <!-- Cluster 4 -->
+              <div role="button" tabindex="0" data-cluster-id="cluster-4" data-district="Ujjain" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="cluster-card bg-light-surface-card border border-light-outline rounded-lg p-lg shadow-sm flex flex-col gap-sm cursor-pointer hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo transition-colors duration-state-change">
+                <h3 class="font-title text-title-sm text-light-on-surface text-balance" data-design-text-token="title-sm">Irregular Tanker Schedule — Freeganj, Ujjain</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="px-sm py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-sm tabular-nums" data-design-text-token="label-sm">11 Linked Tickets</span>
+                  <span class="px-sm py-xs rounded-full bg-civic-indigo-tint text-on-civic-indigo-tint font-label text-label-sm" data-design-text-token="label-sm">Intervention Active</span>
+                </div>
+                <p class="font-devanagari text-body-md text-light-on-surface-muted text-pretty" data-design-text-token="body-md">टैंकर समय पर नहीं आता / Missed afternoon route</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT COLUMN (30% = 3 cols) — Explainable AI Officer Copilot Drawer -->
+          <aside aria-label="Explainable AI Officer Copilot" class="lg:col-span-3 bg-light-surface-card border border-light-outline rounded-lg shadow-sm flex flex-col overflow-hidden">
+            <!-- Header + 3-Tab Switcher -->
+            <header class="p-lg pb-0 border-b border-light-outline flex flex-col gap-sm">
+              <div class="flex items-center gap-sm">
+                <div class="w-7 h-7 rounded-sm bg-civic-indigo-tint text-on-civic-indigo-tint flex items-center justify-center shrink-0">
+                  <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>
+                </div>
+                <h2 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm" data-i18n="copilotTitle">Explainable AI Officer Copilot</h2>
+              </div>
+              <div>
+                <span id="copilotConfidence" class="inline-flex px-sm py-xs rounded-full bg-civic-indigo-tint text-on-civic-indigo-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">91% Confidence</span>
+              </div>
+
+              <!-- 3-Tab Switcher -->
+              <div role="tablist" aria-label="Copilot views" class="flex items-center justify-between gap-xs pt-xs">
+                <button type="button" role="tab" aria-selected="true" data-tab="evidence" class="copilot-tab min-h-11 px-xs py-sm border-b-2 border-civic-indigo text-civic-indigo font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo">
+                  Evidence &amp; Plan
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="tickets" class="copilot-tab min-h-11 px-xs py-sm border-b-2 border-transparent text-light-on-surface-muted hover:text-light-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo">
+                  Tickets (28)
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab="audit" class="copilot-tab min-h-11 px-xs py-sm border-b-2 border-transparent text-light-on-surface-muted hover:text-light-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo">
+                  Audit Trail
+                </button>
+              </div>
+            </header>
+
+            <!-- TAB 1: Evidence & Plan -->
+            <div id="tabPanelEvidence" role="tabpanel" class="p-lg flex flex-col gap-lg">
+              <!-- Section A: Why Clustered -->
+              <section class="flex flex-col gap-sm">
+                <h3 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-subtle" data-design-text-token="label-sm">Why Clustered</h3>
+                <ul id="copilotWhyList" class="list-disc pl-lg flex flex-col gap-xs font-body text-body-md text-light-on-surface">
+                  <li>Shared geo-fence: 28 tickets within 350m of Ward 12 main distribution line.</li>
+                  <li>14-day reopen pattern: 9 tickets closed as &#34;Resolved&#34; reopened within 72 hours.</li>
+                  <li>Semantic Hindi/English match (0.89 cosine) on turbidity and pressure drop.</li>
+                </ul>
+              </section>
+
+              <!-- Section B: Zero-PII Evidence Preview (Monospace + soft-green inline chips) -->
+              <section class="flex flex-col gap-sm">
+                <div class="flex items-center justify-between gap-sm">
+                  <h3 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-subtle" data-design-text-token="label-sm">Zero-PII Evidence</h3>
+                  <span class="font-label text-label-sm text-on-emerald-tint shrink-0" data-design-text-token="label-sm">PII Masked</span>
+                </div>
+                <div class="rounded-sm bg-light-surface-subtle border border-light-outline p-md">
+                  <p id="copilotEvidenceText" class="font-mono text-body-sm text-light-on-surface text-pretty leading-relaxed" data-design-text-token="body-sm">
+                    &#34;Ward 12 main road par 4 din se ganda paani aa raha hai. Contact: <span class="px-xs py-xs rounded-xs bg-emerald-tint text-on-emerald-tint font-medium">[REDACTED_PHONE]</span>, Name: <span class="px-xs py-xs rounded-xs bg-emerald-tint text-on-emerald-tint font-medium">[REDACTED_NAME]</span>&#34;
+                  </p>
+                </div>
+              </section>
+
+              <!-- Section C: Recommended Preventive Intervention -->
+              <section class="flex flex-col gap-sm">
+                <h3 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-subtle" data-design-text-token="label-sm">Recommended Intervention</h3>
+                <div id="copilotChecklist" class="rounded-sm border border-light-outline bg-light-surface p-md flex flex-col gap-sm">
+                  <label class="flex items-center gap-sm font-body text-body-md text-light-on-surface cursor-pointer">
+                    <input type="checkbox" checked class="rounded-xs border-light-outline-strong text-civic-indigo focus:ring-civic-indigo">
+                    <span>1. Replace Zone-4 pressure valve</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-md text-light-on-surface cursor-pointer">
+                    <input type="checkbox" class="rounded-xs border-light-outline-strong text-civic-indigo focus:ring-civic-indigo">
+                    <span>2. Flush main supply line</span>
+                  </label>
+                  <label class="flex items-center gap-sm font-body text-body-md text-light-on-surface cursor-pointer">
+                    <input type="checkbox" class="rounded-xs border-light-outline-strong text-civic-indigo focus:ring-civic-indigo">
+                    <span>3. Dispatch 48-hr interim water tanker</span>
+                  </label>
+                </div>
+              </section>
+
+              <!-- Section D: Officer Feedback Loop -->
+              <section class="flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-label text-label-sm uppercase tracking-wide text-light-on-surface-subtle" data-design-text-token="label-sm">Officer Feedback Loop</h3>
+                  <span id="feedbackTimestamp" class="font-label text-label-sm text-light-on-surface-subtle tabular-nums" data-design-text-token="label-sm">Pending Officer Review • 10:18 IST</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <button id="acceptDiagnosisBtn" type="button" class="min-h-11 w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded-sm bg-emerald-solid text-on-emerald-solid hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-safe font-label text-label-md transition-colors duration-state-change">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="label-md">Accept Diagnosis</span>
+                  </button>
+                  <div class="grid grid-cols-2 gap-sm">
+                    <button id="editPlanBtn" type="button" class="min-h-11 inline-flex items-center justify-center gap-xs px-sm py-sm rounded-sm bg-light-surface-card text-light-on-surface border border-light-outline-strong hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo font-label text-label-sm transition-colors duration-state-change">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">Edit Plan</span>
+                    </button>
+                    <button id="rejectDiagnosisBtn" type="button" class="min-h-11 inline-flex items-center justify-center gap-xs px-sm py-sm rounded-sm bg-crimson-tint text-on-crimson-tint border border-light-outline hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson-risk font-label text-label-sm transition-colors duration-state-change">
+                      <i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                      <span data-design-text-token="label-sm">Reject</span>
+                    </button>
+                  </div>
+                </div>
+                <p id="feedbackStatus" class="hidden font-label text-label-sm text-on-emerald-tint bg-emerald-tint rounded-xs px-sm py-xs" role="status"></p>
+              </section>
+
+              <!-- Section E: Dynamic Copilot Input -->
+              <section class="flex flex-col gap-xs pt-sm border-t border-light-outline">
+                <div id="copilotReplyBox" class="hidden rounded-sm bg-civic-indigo-tint text-on-civic-indigo-tint p-sm font-body text-body-sm"></div>
+                <form id="copilotForm" class="flex items-center gap-xs">
+                  <input id="copilotInput" type="text" placeholder="Ask Copilot in English or हिंदी about Ward 12..." class="min-h-11 flex-1 min-w-0 rounded-sm border border-light-outline-strong bg-light-surface-card px-sm py-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-subtle focus:border-civic-indigo focus:ring-2 focus:ring-civic-indigo focus:outline-none">
+                  <button type="button" id="voiceBtn" title="Consented Voice" aria-label="Consented Voice" class="min-h-11 inline-flex items-center gap-xs px-sm py-sm rounded-sm border border-light-outline-strong bg-light-surface-card text-light-on-surface-muted hover:bg-light-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo font-label text-label-sm shrink-0">
+                    <i data-lucide="mic" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  </button>
+                  <button type="submit" aria-label="Send to Copilot" class="min-h-11 inline-flex items-center justify-center px-md py-sm rounded-sm bg-civic-indigo text-on-civic-indigo hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-indigo shrink-0">
+                    <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                  </button>
+                </form>
+              </section>
+            </div>
+
+            <!-- TAB 2: Redacted Tickets (28) -->
+            <div id="tabPanelTickets" role="tabpanel" class="hidden p-lg flex flex-col gap-md">
+              <p class="font-body text-body-md text-light-on-surface-muted">Showing latest redacted 181 tickets linked to this cluster:</p>
+              <div class="rounded-sm border border-light-outline bg-light-surface-subtle p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-label-sm text-light-on-surface">#181-BPL-94821</span>
+                  <span class="px-xs py-xs rounded-xs bg-crimson-tint text-on-crimson-tint font-label text-label-sm">Reopened (4d)</span>
+                </div>
+                <p class="font-mono text-body-sm text-light-on-surface">&#34;Ward 12 Kolar Rd par ganda paani. <span class="bg-emerald-tint text-on-emerald-tint px-xs rounded-xs">[REDACTED_PHONE]</span>&#34;</p>
+              </div>
+              <div class="rounded-sm border border-light-outline bg-light-surface-subtle p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-label-sm text-light-on-surface">#181-BPL-94790</span>
+                  <span class="px-xs py-xs rounded-xs bg-crimson-tint text-on-crimson-tint font-label text-label-sm">Reopened (7d)</span>
+                </div>
+                <p class="font-mono text-body-sm text-light-on-surface">&#34;Nal mein pressure bilkul nahi. <span class="bg-emerald-tint text-on-emerald-tint px-xs rounded-xs">[REDACTED_NAME]</span>&#34;</p>
+              </div>
+            </div>
+
+            <!-- TAB 3: Audit Trail -->
+            <div id="tabPanelAudit" role="tabpanel" class="hidden p-lg flex flex-col gap-md">
+              <p class="font-body text-body-md text-light-on-surface-muted">Immutable Zero-PII &amp; officer decision log:</p>
+              <ul class="flex flex-col gap-sm font-body text-body-sm text-light-on-surface">
+                <li class="p-sm rounded-sm bg-light-surface-subtle border border-light-outline">10:18 IST — Cluster #12 flagged for Hollow-Closure Risk (91% confidence).</li>
+                <li class="p-sm rounded-sm bg-light-surface-subtle border border-light-outline">09:42 IST — Zero-PII scrubber masked 28 phone numbers &amp; 19 citizen names.</li>
+              </ul>
+            </div>
+
+            <!-- Sticky Footer Strip -->
+            <footer class="mt-auto bg-light-surface-subtle border-t border-light-outline px-lg py-md flex items-start gap-sm">
+              <i data-lucide="info" class="w-4 h-4 text-light-on-surface-subtle shrink-0 mt-0.5" aria-hidden="true"></i>
+              <p class="font-label text-label-sm text-light-on-surface-subtle text-pretty" data-design-text-token="label-sm">
+                Advisory Only — No automated adverse action against citizens or officers. All outputs logged for audit.
+              </p>
+            </footer>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL OVERLAY: + Simulate 181 Complaint -->
+  <dialog id="simulateModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="simulate-modal-title" aria-describedby="simulate-modal-desc" class="w-full max-w-3xl rounded-lg bg-light-surface-card border border-light-outline shadow-xl p-0">
+    <header class="flex items-start justify-between gap-md p-xl border-b border-light-outline">
+      <div>
+        <h2 id="simulate-modal-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Simulate 181 Citizen Complaint</h2>
+        <p id="simulate-modal-desc" class="font-body text-body-sm text-light-on-surface-muted" data-design-text-token="body-sm">Test Zero-PII redaction and live semantic root-cause cluster matching.</p>
+      </div>
+      <button id="closeSimulateModalBtn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-light-on-surface-muted hover:bg-light-surface-subtle">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </header>
+
+    <div class="p-xl flex flex-col gap-lg">
+      <!-- Toolbar: 1-Click Sample + Consented Voice Input Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <button id="loadSampleBtn" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-sm bg-civic-indigo-tint text-on-civic-indigo-tint font-label text-label-md hover:opacity-90">
+          <i data-lucide="file-text" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span>Load Sample Hindi/Hinglish Complaint</span>
+        </button>
+
+        <label class="inline-flex items-center gap-sm cursor-pointer">
+          <input id="voiceConsentToggle" type="checkbox" checked class="rounded-xs border-light-outline-strong text-civic-indigo focus:ring-civic-indigo">
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-light-on-surface">
+            <i data-lucide="mic" class="w-4 h-4 text-civic-indigo shrink-0" aria-hidden="true"></i>
+            Consented Voice Input
+          </span>
+        </label>
+      </div>
+
+      <!-- Side-by-side Input & Live Zero-PII Redaction Preview -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bilingual Citizen Transcript (Hindi / Hinglish / EN)</span>
+          <textarea id="complaintInput" rows="5" placeholder="Type or paste a CM Helpline 181 complaint with a name and phone number..." class="w-full rounded-sm border border-light-outline-strong bg-light-surface-card p-md font-devanagari text-body-sm text-light-on-surface focus:border-civic-indigo focus:ring-1 focus:ring-civic-indigo focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Zero-PII Redaction Preview</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-emerald-tint text-on-emerald-tint font-label text-label-sm">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              Live Masking
+            </span>
+          </div>
+          <div id="redactionPreview" class="h-full min-h-[120px] rounded-sm border border-light-outline bg-light-surface-subtle p-md font-devanagari text-body-sm text-light-on-surface">
+            Redacted output will appear here as you type...
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Result Panel -->
+      <div id="matchResultBox" class="hidden rounded-sm border border-light-outline bg-civic-indigo-tint p-md flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-civic-indigo-tint uppercase tracking-wide">Matched Root-Cause Cluster</span>
+          <p id="matchClusterName" class="font-title text-title-sm text-light-on-surface"></p>
+        </div>
+        <span id="matchScoreBadge" class="px-md py-xs rounded-full bg-civic-indigo text-on-civic-indigo font-label text-label-md tabular-nums shrink-0"></span>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-end gap-sm px-xl py-lg bg-light-surface border-t border-light-outline rounded-b-lg">
+      <button id="cancelModalBtn" type="button" class="px-lg py-sm rounded-sm border border-light-outline-strong bg-light-surface-card text-light-on-surface font-label text-label-md hover:bg-light-surface-subtle">
+        <span data-design-text-token="label-md">Cancel</span>
+      </button>
+      <button id="runMatchBtn" type="button" class="inline-flex items-center gap-xs px-lg py-sm rounded-sm bg-civic-indigo text-on-civic-indigo font-label text-label-md hover:opacity-90">
+        <i data-lucide="git-merge" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span data-design-text-token="label-md">Run Root-Cause Match</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const clusterData = {
+        'cluster-1': {
+          confidence: '91% Confidence',
+          why: [
+            'Shared geo-fence: 28 tickets within 350m of Ward 12 main distribution line.',
+            '14-day reopen pattern: 9 tickets closed as "Resolved" reopened within 72 hours.',
+            'Semantic Hindi/English match (0.89 cosine) on turbidity and pressure drop.'
+          ],
+          evidence: '"Ward 12 main road par 4 din se ganda paani aa raha hai. Contact: <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_PHONE]</span>, Name: <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_NAME]</span>"',
+          checklist: [
+            '1. Replace Zone-4 pressure valve',
+            '2. Flush main supply line',
+            '3. Dispatch 48-hr interim water tanker'
+          ],
+          placeholder: 'Ask Copilot in English or हिंदी about Ward 12...'
+        },
+        'cluster-2': {
+          confidence: '88% Confidence',
+          why: [
+            'Clustered around Vijay Nagar OHT feeder Zone B (19 linked tickets).',
+            'Morning 6–8 AM pressure drop correlates with 3-phase pump trip logs.',
+            'Semantic Hindi/English similarity (0.84) on "कम प्रेशर / motor band".'
+          ],
+          evidence: '"Vijay Nagar Sector C mein subah 6 baje se paani nahi aaya, pump trip ho raha hai. Call <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_PHONE]</span>, <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_NAME]</span>"',
+          checklist: [
+            '1. Inspect OHT starter relay & voltage stabilizer',
+            '2. Balance morning valve release schedule',
+            '3. Notify Ward nodal officer for 48h monitoring'
+          ],
+          placeholder: 'Ask Copilot in English or हिंदी about Vijay Nagar...'
+        },
+        'cluster-3': {
+          confidence: '93% Confidence',
+          why: [
+            '14 repeat complaints along Morar Ward 7 borewell distribution branch.',
+            'High turbidity & foul odor reports spiked +85% after recent drain overflow.',
+            '4 tickets reopened within 10 days of superficial chlorination.'
+          ],
+          evidence: '"Morar gali no. 4 mein borewell se badbudar aur peela paani aa raha hai. <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_NAME]</span> - <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_PHONE]</span>"',
+          checklist: [
+            '1. Isolate affected borewell riser & test E. coli / TDS',
+            '2. Seal cross-connection near sewer line',
+            '3. Deploy emergency potable tanker supply'
+          ],
+          placeholder: 'Ask Copilot in English or हिंदी about Morar...'
+        },
+        'cluster-4': {
+          confidence: '85% Confidence',
+          why: [
+            '11 linked grievances in Freeganj peripheral lanes lacking piped coverage.',
+            'GPS tanker logs show 3 missed afternoon trips over 5 days.',
+            'Intervention already active; monitoring 48-hour compliance.'
+          ],
+          evidence: '"Freeganj area mein 2 din se tanker nahi aaya hai. Contact <span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_PHONE]</span> (<span class=\\"px-xs rounded-xs bg-emerald-tint text-on-emerald-tint\\">[REDACTED_NAME]</span>)"',
+          checklist: [
+            '1. Re-assign backup PHE water tanker #MP13-04',
+            '2. Enable SMS arrival alert for ward residents',
+            '3. Verify GPS log closure before ticket sign-off'
+          ],
+          placeholder: 'Ask Copilot in English or हिंदी about Freeganj...'
+        }
+      };
+
+      const clusterCards = document.querySelectorAll('.cluster-card');
+      function selectCluster(card) {
+        clusterCards.forEach(c => {
+          c.classList.remove('border-l-2', 'border-l-civic-indigo', 'bg-civic-indigo-tint');
+          c.classList.add('bg-light-surface-card');
+        });
+        card.classList.remove('bg-light-surface-card');
+        card.classList.add('border-l-2', 'border-l-civic-indigo', 'bg-civic-indigo-tint');
+        const id = card.getAttribute('data-cluster-id');
+        const data = clusterData[id];
+        if (!data) return;
+        document.getElementById('copilotConfidence').textContent = data.confidence;
+        document.getElementById('copilotWhyList').innerHTML = data.why.map(item => `<li>${item}</li>`).join('');
+        document.getElementById('copilotEvidenceText').innerHTML = data.evidence;
+        document.getElementById('copilotChecklist').innerHTML = data.checklist.map((step, i) =>
+          `<label class="flex items-center gap-sm font-body text-body-md text-light-on-surface cursor-pointer"><input type="checkbox" ${i === 0 ? 'checked' : ''} class="rounded-xs border-light-outline-strong text-civic-indigo focus:ring-civic-indigo"><span>${step}</span></label>`
+        ).join('');
+        document.getElementById('copilotInput').placeholder = data.placeholder;
+        document.getElementById('feedbackStatus').classList.add('hidden');
+      }
+
+      // Copilot 3-tab switcher
+      const copilotTabs = document.querySelectorAll('.copilot-tab');
+      const tabPanels = {
+        evidence: document.getElementById('tabPanelEvidence'),
+        tickets: document.getElementById('tabPanelTickets'),
+        audit: document.getElementById('tabPanelAudit')
+      };
+      function activateCopilotTab(tabName) {
+        copilotTabs.forEach(t => {
+          const active = t.getAttribute('data-tab') === tabName;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-civic-indigo', active);
+          t.classList.toggle('text-civic-indigo', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-light-on-surface-muted', !active);
+        });
+        Object.keys(tabPanels).forEach(k => {
+          tabPanels[k].classList.toggle('hidden', k !== tabName);
+        });
+      }
+      copilotTabs.forEach(t => t.addEventListener('click', () => activateCopilotTab(t.getAttribute('data-tab'))));
+      document.getElementById('viewReopenedBtn').addEventListener('click', () => activateCopilotTab('tickets'));
+
+      clusterCards.forEach(card => {
+        card.addEventListener('click', () => selectCluster(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCluster(card);
+          }
+        });
+      });
+
+      const districtPills = document.querySelectorAll('.district-pill');
+      function filterDistrict(district) {
+        districtPills.forEach(pill => {
+          const isMatch = pill.getAttribute('data-district') === district;
+          pill.classList.toggle('bg-civic-indigo', isMatch);
+          pill.classList.toggle('text-on-civic-indigo', isMatch);
+          pill.classList.toggle('text-on-slate-navy-muted', !isMatch);
+        });
+        clusterCards.forEach(card => {
+          const cardDist = card.getAttribute('data-district');
+          card.style.display = (district === 'All' || cardDist === district) ? '' : 'none';
+        });
+      }
+      districtPills.forEach(pill => pill.addEventListener('click', () => filterDistrict(pill.getAttribute('data-district'))));
+      document.querySelectorAll('.map-marker').forEach(marker => marker.addEventListener('click', () => filterDistrict(marker.getAttribute('data-district'))));
+
+      document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        clusterCards.forEach(card => {
+          card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      const leftRail = document.getElementById('leftNavRail');
+      const toggleRailBtn = document.getElementById('toggleRailBtn');
+      let railCollapsed = false;
+      toggleRailBtn.addEventListener('click', () => {
+        railCollapsed = !railCollapsed;
+        leftRail.classList.toggle('w-56', !railCollapsed);
+        leftRail.classList.toggle('w-16', railCollapsed);
+        document.querySelectorAll('.nav-label').forEach(el => el.classList.toggle('hidden', railCollapsed));
+      });
+
+      let zoomLevel = 1;
+      const mapSvg = document.getElementById('mpMapSvg');
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        zoomLevel = Math.min(1.5, zoomLevel + 0.15);
+        mapSvg.style.transform = `scale(${zoomLevel})`;
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        zoomLevel = Math.max(1, zoomLevel - 0.15);
+        mapSvg.style.transform = `scale(${zoomLevel})`;
+      });
+      document.getElementById('zoomResetBtn').addEventListener('click', () => {
+        zoomLevel = 1;
+        mapSvg.style.transform = 'scale(1)';
+      });
+
+      const i18n = {
+        en: {
+          guardrail: 'Zero-PII Guardrail Active',
+          simulateBtn: 'Simulate 181 Complaint',
+          mapTitle: 'Geospatial Hotspot Radar',
+          hollowTitle: 'Hollow-Closure Detector',
+          clustersTitle: 'Active Root-Cause Clusters (12)',
+          copilotTitle: 'Explainable AI Officer Copilot'
+        },
+        hi: {
+          guardrail: 'जीरो-PII सुरक्षा सक्रिय',
+          simulateBtn: '181 शिकायत सिमुलेट करें',
+          mapTitle: 'भू-स्थानिक हॉटस्पॉट रडार',
+          hollowTitle: 'हॉलो-क्लोज़र डिटेक्टर',
+          clustersTitle: 'सक्रिय मूल-कारण क्लस्टर (12)',
+          copilotTitle: 'AI अधिकारी कोपायलट'
+        }
+      };
+      const langEnBtn = document.getElementById('langEnBtn');
+      const langHiBtn = document.getElementById('langHiBtn');
+      function setLang(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        });
+        langEnBtn.classList.toggle('bg-civic-indigo', lang === 'en');
+        langEnBtn.classList.toggle('text-on-civic-indigo', lang === 'en');
+        langEnBtn.classList.toggle('text-on-slate-navy-muted', lang !== 'en');
+        langHiBtn.classList.toggle('bg-civic-indigo', lang === 'hi');
+        langHiBtn.classList.toggle('text-on-civic-indigo', lang === 'hi');
+        langHiBtn.classList.toggle('text-on-slate-navy-muted', lang !== 'hi');
+      }
+      langEnBtn.addEventListener('click', () => setLang('en'));
+      langHiBtn.addEventListener('click', () => setLang('hi'));
+
+      const feedbackStatus = document.getElementById('feedbackStatus');
+      document.getElementById('acceptDiagnosisBtn').addEventListener('click', () => {
+        feedbackStatus.textContent = 'Diagnosis accepted & logged to PHE audit trail.';
+        feedbackStatus.classList.remove('hidden');
+      });
+      document.getElementById('editPlanBtn').addEventListener('click', () => {
+        feedbackStatus.textContent = 'Intervention plan unlocked for officer modification.';
+        feedbackStatus.classList.remove('hidden');
+      });
+      document.getElementById('rejectDiagnosisBtn').addEventListener('click', () => {
+        feedbackStatus.textContent = 'Diagnosis flagged for manual PHE review.';
+        feedbackStatus.classList.remove('hidden');
+      });
+
+      document.getElementById('copilotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('copilotInput');
+        if (!input.value.trim()) return;
+        const replyBox = document.getElementById('copilotReplyBox');
+        replyBox.textContent = `Copilot Advisory: Based on 28 redacted tickets, replacing the Zone-4 pressure valve is projected to reduce 14-day reopens by 68%.`;
+        replyBox.classList.remove('hidden');
+        input.value = '';
+      });
+
+      const modal = document.getElementById('simulateModal');
+      const complaintInput = document.getElementById('complaintInput');
+      const redactionPreview = document.getElementById('redactionPreview');
+      const matchResultBox = document.getElementById('matchResultBox');
+
+      function updateRedaction(text) {
+        if (!text.trim()) {
+          redactionPreview.textContent = 'Redacted output will appear here as you type...';
+          return;
+        }
+        let masked = text
+          .replace(/(\+91[-\s]?)?[6-9]\d{9}/g, '<span class="px-xs rounded-xs bg-emerald-tint text-on-emerald-tint">[REDACTED_PHONE]</span>')
+          .replace(/\b(Ramesh Sharma|Sunita Verma|Anil Tiwari|Priya Patel|रमेश शर्मा)\b/gi, '<span class="px-xs rounded-xs bg-emerald-tint text-on-emerald-tint">[REDACTED_NAME]</span>');
+        redactionPreview.innerHTML = masked;
+      }
+
+      document.getElementById('openSimulateModalBtn').addEventListener('click', () => {
+        matchResultBox.classList.add('hidden');
+        modal.showModal();
+      });
+      document.getElementById('closeSimulateModalBtn').addEventListener('click', () => modal.close());
+      document.getElementById('cancelModalBtn').addEventListener('click', () => modal.close());
+
+      complaintInput.addEventListener('input', (e) => updateRedaction(e.target.value));
+
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        const sample = 'Main Ramesh Sharma bol raha hoon, Ward 12 Kolar Road Bhopal se. 4 din se nal mein ganda paani aa raha hai aur pressure bilkul nahi hai. Mera number 9826012345 hai.';
+        complaintInput.value = sample;
+        updateRedaction(sample);
+        matchResultBox.classList.add('hidden');
+      });
+
+      document.getElementById('runMatchBtn').addEventListener('click', () => {
+        const text = complaintInput.value.toLowerCase();
+        let clusterName = 'Aging Distribution Valve Failure — Ward 12, Bhopal';
+        let score = '94.6% Match';
+        if (text.includes('indore') || text.includes('vijay') || text.includes('pump')) {
+          clusterName = 'Overhead Tank Pump Tripping — Vijay Nagar, Indore';
+          score = '91.2% Match';
+        } else if (text.includes('gwalior') || text.includes('morar') || text.includes('borewell')) {
+          clusterName = 'Contaminated Borewell Line — Morar, Gwalior';
+          score = '92.8% Match';
+        } else if (text.includes('ujjain') || text.includes('tanker')) {
+          clusterName = 'Irregular Tanker Schedule — Freeganj, Ujjain';
+          score = '89.4% Match';
+        }
+        document.getElementById('matchClusterName').textContent = clusterName;
+        document.getElementById('matchScoreBadge').textContent = score;
+        matchResultBox.classList.remove('hidden');
+      });
+    });
+  </script>
+
+
+</body></html>

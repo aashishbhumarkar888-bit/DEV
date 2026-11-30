@@ -1,0 +1,6 @@
+{
+  "name": "NivaranIQ 181 — CM Helpline MP Command Center",
+  "description": "AI-assisted citizen grievance root-cause clustering, hollow-closure detection, Zero-PII redaction, and explainable officer copilot for Madhya Pradesh PHE 5-district pilot.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
