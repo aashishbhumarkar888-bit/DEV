@@ -124,3 +124,7 @@ export interface TrendSeriesPoint {
   ujjain: number;
   jabalpur: number;
 }
+
+export type TrendDateRange = '7d' | '14d' | '30d';
+
+

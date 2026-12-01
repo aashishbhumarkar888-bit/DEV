@@ -31,7 +31,7 @@ export function RedactedText({
           return (
             <span
               key={`${part}-${idx}`}
-              className={`inline-block px-1.5 py-0.5 mx-0.5 rounded bg-[#ECFDF3] text-[#128937] border border-[#BBF7D0] font-mono text-[11px] font-semibold ${
+              className={`inline-block px-1.5 py-0.5 mx-0.5 rounded bg-[#046A38] text-[#FFFFFF] font-mono text-[11px] font-bold tracking-tight ${
                 animatePop ? 'animate-pii-pop' : ''
               }`}
             >

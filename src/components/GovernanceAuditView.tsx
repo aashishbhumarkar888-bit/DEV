@@ -33,19 +33,22 @@ export function GovernanceAuditView({
   ];
 
   return (
-    <section aria-label="Governance and Audit Log" className="flex flex-col gap-5 animate-fade-slide-up">
+    <section
+      aria-label="Governance and Audit Log"
+      className="flex flex-col gap-5 animate-fade-slide-up"
+    >
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F0F5FF] border border-[#DBEAFE] text-[#13295B] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#0B3D91] text-[#FFFFFF] flex items-center justify-center shrink-0">
             <FileCheck2 className="w-5 h-5" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-[#13295B]">
+            <h1 className="font-display text-xl font-bold text-[#000000]">
               {language === 'hi'
                 ? 'शासन, गोपनीयता एवं ऑडिट लॉग'
                 : 'Governance & Immutable Audit Log'}
             </h1>
-            <p className="text-[13px] text-slate-600">
+            <p className="text-[13px] font-medium text-[#111111]">
               Every AI clustering step, PII scrub, and officer decision is logged with
               advisory-only verification.
             </p>
@@ -58,9 +61,9 @@ export function GovernanceAuditView({
             exportAuditLogToCsv(filtered);
             onExportCsv?.(filtered.length);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#13295B] text-white text-xs font-semibold hover:bg-[#0C1C40] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B4EA2] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#072B6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] transition-colors"
         >
-          <Download className="w-4 h-4 text-[#FF8C42] shrink-0" aria-hidden="true" />
+          <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Export Audit CSV</span>
         </button>
       </header>
@@ -68,28 +71,28 @@ export function GovernanceAuditView({
       {/* Top Governance Guardrail Banner */}
       <div
         role="status"
-        className="rounded-xl bg-[#ECFDF3] border border-[#BBF7D0] px-4 py-3 flex items-center gap-3 text-[#0F5132]"
+        className="rounded-xl bg-[#EAF7EF] border-2 border-[#046A38] px-4 py-3 flex items-center gap-3 text-[#000000]"
       >
-        <ShieldCheck className="w-5 h-5 text-[#128937] shrink-0" aria-hidden="true" />
-        <p className="text-[13px] font-semibold">
+        <ShieldCheck className="w-5 h-5 text-[#046A38] shrink-0" aria-hidden="true" />
+        <p className="text-[13px] font-bold">
           Zero-PII Enforcement: 100% • Automated Adverse Actions: 0 (Strictly Disabled)
         </p>
       </div>
 
       {/* Filter Bar + Audit Table */}
       <article className="dpi-card overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 bg-[#F6F8FC]">
-          <span className="font-display text-sm font-bold text-[#13295B]">
+        <div className="px-5 py-3.5 border-b border-[#BFD4F7] flex flex-wrap items-center justify-between gap-3 bg-[#EBF2FF]">
+          <span className="font-display text-sm font-bold text-[#000000]">
             Audit Events ({filtered.length})
           </span>
-          <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
+          <label className="flex items-center gap-2 text-xs font-bold text-[#000000]">
             <span>Filter Action:</span>
             <select
               value={actionFilter}
               onChange={(e) =>
                 setActionFilter(e.target.value as 'ALL' | AuditActionType)
               }
-              className="rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#13295B] focus:border-[#2B4EA2] focus:outline-none"
+              className="rounded-lg border border-[#0B3D91] bg-[#FFFFFF] px-2.5 py-1.5 text-xs font-bold text-[#000000] focus:ring-2 focus:ring-[#0B3D91] focus:outline-none"
             >
               {actionTypes.map((type) => (
                 <option key={type} value={type}>
@@ -103,7 +106,7 @@ export function GovernanceAuditView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-white text-xs font-semibold text-slate-600">
+              <tr className="border-b border-[#BFD4F7] bg-[#F4F7FC] text-xs font-bold text-[#000000]">
                 <th className="py-3 px-4">ID</th>
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Action</th>
@@ -112,13 +115,13 @@ export function GovernanceAuditView({
                 <th className="py-3 px-4 text-right">PII Masked</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] text-[13px]">
+            <tbody className="divide-y divide-[#BFD4F7] text-[13px] bg-[#FFFFFF]">
               {filtered.map((entry) => (
-                <tr key={entry.id} className="hover:bg-[#F6F8FC]">
-                  <td className="py-3 px-4 font-mono text-xs font-semibold text-[#13295B] whitespace-nowrap">
+                <tr key={entry.id} className="hover:bg-[#EBF2FF]/50">
+                  <td className="py-3 px-4 font-mono text-xs font-bold text-[#000000] whitespace-nowrap">
                     {entry.id}
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-slate-600 whitespace-nowrap tabular-nums">
+                  <td className="py-3 px-4 font-mono text-xs font-semibold text-[#111111] whitespace-nowrap tabular-nums">
                     {new Date(entry.timestamp).toLocaleString('en-IN', {
                       month: 'short',
                       day: 'numeric',
@@ -129,18 +132,20 @@ export function GovernanceAuditView({
                     IST
                   </td>
                   <td className="py-3 px-4 whitespace-nowrap">
-                    <span className="px-2 py-0.5 rounded-full bg-[#F0F5FF] border border-[#DBEAFE] text-[#13295B] text-[11px] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#0B3D91] text-[#FFFFFF] text-[11px] font-bold">
                       {entry.actionType}
                     </span>
                   </td>
-                  <td className="py-3 px-4 text-xs font-semibold text-[#13295B] whitespace-nowrap">
+                  <td className="py-3 px-4 text-xs font-bold text-[#000000] whitespace-nowrap">
                     {entry.clusterId}
                   </td>
-                  <td className="py-3 px-4 text-xs text-slate-700 max-w-md">
+                  <td className="py-3 px-4 text-xs font-medium text-[#111111] max-w-md">
                     {entry.summary}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-xs font-semibold text-[#128937] tabular-nums">
-                    {entry.piiRedactedCount}
+                  <td className="py-3 px-4 text-right font-mono text-xs font-bold tabular-nums">
+                    <span className="px-2 py-0.5 rounded bg-[#EAF7EF] border border-[#9EDBB5] text-[#000000]">
+                      {entry.piiRedactedCount}
+                    </span>
                   </td>
                 </tr>
               ))}

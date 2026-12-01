@@ -58,3 +58,63 @@ export function exportAuditLogToCsv(
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+export interface ExecutiveDistrictReportRow {
+  district: string;
+  totalTickets: number;
+  rawClosureRatePct: number;
+  verifiedResolutionRatePct: number;
+  hollowClosureGapPct: number;
+  reopenedCount: number;
+  activeClusters: number;
+  highPredictiveRiskCount: number;
+  officerAcceptedCount: number;
+}
+
+export function buildExecutiveReportCsv(rows: ExecutiveDistrictReportRow[]): string {
+  const headers = [
+    'District',
+    'Total Tickets',
+    'Raw Portal Closure %',
+    'Verified Non-Repeat Resolution %',
+    'Hollow-Closure Gap %',
+    'Reopened Tickets (14d)',
+    'Active Root-Cause Clusters',
+    'High Predictive Risk Clusters',
+    'Officer Accepted Plans',
+  ];
+
+  const csvRows = rows.map((row) =>
+    [
+      sanitizeCsvCell(row.district),
+      sanitizeCsvCell(row.totalTickets),
+      sanitizeCsvCell(`${row.rawClosureRatePct.toFixed(1)}%`),
+      sanitizeCsvCell(`${row.verifiedResolutionRatePct.toFixed(1)}%`),
+      sanitizeCsvCell(`${row.hollowClosureGapPct.toFixed(1)}%`),
+      sanitizeCsvCell(row.reopenedCount),
+      sanitizeCsvCell(row.activeClusters),
+      sanitizeCsvCell(row.highPredictiveRiskCount),
+      sanitizeCsvCell(row.officerAcceptedCount),
+    ].join(',')
+  );
+
+  return [headers.map((h) => sanitizeCsvCell(h)).join(','), ...csvRows].join('\n');
+}
+
+export function exportExecutiveReportToCsv(
+  rows: ExecutiveDistrictReportRow[],
+  filename = 'nivaraniq-181-executive-admin-report.csv'
+): void {
+  const csvContent = buildExecutiveReportCsv(rows);
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+

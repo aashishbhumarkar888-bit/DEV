@@ -27,7 +27,30 @@ export const MP_DISTRICT_COORDS: MpDistrictCoord[] = [
   { district: 'Jabalpur', x: 434, y: 236, wardLabel: 'Wright Town Ward 18' },
 ];
 
-export const SEVEN_DAY_TREND_SERIES: TrendSeriesPoint[] = [
+export const THIRTY_DAY_TREND_SERIES: TrendSeriesPoint[] = [
+  { day: 'Nov 01', bhopal: 2, indore: 2, gwalior: 1, ujjain: 1, jabalpur: 1 },
+  { day: 'Nov 02', bhopal: 3, indore: 2, gwalior: 2, ujjain: 1, jabalpur: 1 },
+  { day: 'Nov 03', bhopal: 2, indore: 3, gwalior: 2, ujjain: 2, jabalpur: 1 },
+  { day: 'Nov 04', bhopal: 3, indore: 2, gwalior: 1, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 05', bhopal: 4, indore: 3, gwalior: 2, ujjain: 1, jabalpur: 1 },
+  { day: 'Nov 06', bhopal: 3, indore: 3, gwalior: 2, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 07', bhopal: 4, indore: 2, gwalior: 3, ujjain: 2, jabalpur: 1 },
+  { day: 'Nov 08', bhopal: 3, indore: 3, gwalior: 2, ujjain: 1, jabalpur: 2 },
+  { day: 'Nov 09', bhopal: 5, indore: 4, gwalior: 3, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 10', bhopal: 4, indore: 3, gwalior: 2, ujjain: 2, jabalpur: 1 },
+  { day: 'Nov 11', bhopal: 5, indore: 4, gwalior: 3, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 12', bhopal: 4, indore: 3, gwalior: 3, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 13', bhopal: 5, indore: 4, gwalior: 2, ujjain: 3, jabalpur: 2 },
+  { day: 'Nov 14', bhopal: 6, indore: 5, gwalior: 3, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 15', bhopal: 5, indore: 4, gwalior: 3, ujjain: 2, jabalpur: 3 },
+  { day: 'Nov 16', bhopal: 6, indore: 4, gwalior: 4, ujjain: 3, jabalpur: 2 },
+  { day: 'Nov 17', bhopal: 5, indore: 5, gwalior: 3, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 18', bhopal: 6, indore: 4, gwalior: 4, ujjain: 3, jabalpur: 2 },
+  { day: 'Nov 19', bhopal: 7, indore: 5, gwalior: 4, ujjain: 3, jabalpur: 3 },
+  { day: 'Nov 20', bhopal: 6, indore: 5, gwalior: 3, ujjain: 2, jabalpur: 2 },
+  { day: 'Nov 21', bhopal: 5, indore: 4, gwalior: 3, ujjain: 3, jabalpur: 2 },
+  { day: 'Nov 22', bhopal: 6, indore: 4, gwalior: 4, ujjain: 2, jabalpur: 3 },
+  { day: 'Nov 23', bhopal: 5, indore: 4, gwalior: 3, ujjain: 3, jabalpur: 2 },
   { day: 'Nov 24', bhopal: 4, indore: 3, gwalior: 3, ujjain: 2, jabalpur: 2 },
   { day: 'Nov 25', bhopal: 5, indore: 4, gwalior: 3, ujjain: 3, jabalpur: 2 },
   { day: 'Nov 26', bhopal: 6, indore: 5, gwalior: 4, ujjain: 3, jabalpur: 3 },
@@ -36,6 +59,9 @@ export const SEVEN_DAY_TREND_SERIES: TrendSeriesPoint[] = [
   { day: 'Nov 29', bhopal: 16, indore: 10, gwalior: 9, ujjain: 7, jabalpur: 7 },
   { day: 'Nov 30', bhopal: 24, indore: 12, gwalior: 10, ujjain: 9, jabalpur: 9 },
 ];
+
+export const SEVEN_DAY_TREND_SERIES: TrendSeriesPoint[] =
+  THIRTY_DAY_TREND_SERIES.slice(-7);
 
 export const INITIAL_CLUSTERS: RootCauseCluster[] = [
   {

@@ -20,7 +20,9 @@ import type {
   RedactionResult,
   RootCauseCluster,
 } from './types/domain';
-import { ClusterFeed } from './components/ClusterFeed';
+import { AdminReportPanel } from './components/AdminReportPanel';
+import { ClusterFeed, type ClusterQueueTab } from './components/ClusterFeed';
+import { CommandHeroBanner } from './components/CommandHeroBanner';
 import { CopilotDrawer, type CopilotTab } from './components/CopilotDrawer';
 import { GovernanceAuditView } from './components/GovernanceAuditView';
 import { Header, type FontScale } from './components/Header';
@@ -41,6 +43,7 @@ export function App() {
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [sortKey, setSortKey] = useState<ClusterSortKey>('repeat-risk');
+  const [clusterQueueTab, setClusterQueueTab] = useState<ClusterQueueTab>('pending');
 
   const [clusters, setClusters] = useState<RootCauseCluster[]>(INITIAL_CLUSTERS);
   const [tickets, setTickets] = useState<GrievanceTicket[]>(INITIAL_TICKETS);
@@ -49,10 +52,11 @@ export function App() {
   const [selectedClusterId, setSelectedClusterId] = useState<string>('CLU-BPL-01');
   const [copilotTab, setCopilotTab] = useState<CopilotTab>('evidence');
   const [simulateModalOpen, setSimulateModalOpen] = useState(false);
+  const [adminPanelOpen, setAdminPanelOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const showToast = useCallback(
-    (text: string, tone: ToastMessage['tone'] = 'emerald') => {
+    (text: string, tone: ToastMessage['tone'] = 'green') => {
       setToast({ id: Date.now(), text, tone });
     },
     []
@@ -63,6 +67,35 @@ export function App() {
     const timer = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  // Secret keyboard shortcut: Control+Shift+A toggles Executive Admin Report Panel
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      const isControlShiftA =
+        e.ctrlKey &&
+        e.shiftKey &&
+        !e.altKey &&
+        (e.key.toLowerCase() === 'a' || e.code === 'KeyA');
+      if (isControlShiftA) {
+        e.preventDefault();
+        e.stopPropagation();
+        setAdminPanelOpen((prev) => {
+          const next = !prev;
+          if (next) {
+            setToast({
+              id: Date.now(),
+              text: 'Executive Admin Report & System Analysis opened (Ctrl+Shift+A).',
+              tone: 'blue',
+            });
+          }
+          return next;
+        });
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
 
   // GIGW 3.0 root HTML font-size accessibility scaling
   useEffect(() => {
@@ -149,14 +182,29 @@ export function App() {
     });
   }, [clusters, tickets, selectedDistrict, debouncedSearch, sortKey]);
 
+  const pendingClusters = useMemo(
+    () => filteredAndSortedClusters.filter((c) => c.officerStatus !== 'Accepted'),
+    [filteredAndSortedClusters]
+  );
+
+  const acceptedClusters = useMemo(
+    () => filteredAndSortedClusters.filter((c) => c.officerStatus === 'Accepted'),
+    [filteredAndSortedClusters]
+  );
+
+  const activeQueueClusters =
+    clusterQueueTab === 'pending' ? pendingClusters : acceptedClusters;
+
   const activeCluster = useMemo(() => {
     return (
+      activeQueueClusters.find((c) => c.id === selectedClusterId) ??
+      activeQueueClusters[0] ??
       filteredAndSortedClusters.find((c) => c.id === selectedClusterId) ??
       filteredAndSortedClusters[0] ??
       clusters.find((c) => c.id === selectedClusterId) ??
       clusters[0]
     );
-  }, [filteredAndSortedClusters, clusters, selectedClusterId]);
+  }, [activeQueueClusters, filteredAndSortedClusters, clusters, selectedClusterId]);
 
   const activeClusterTickets = useMemo(
     () => tickets.filter((t) => t.clusterId === activeCluster.id),
@@ -182,11 +230,29 @@ export function App() {
     (district: DistrictFilter) => {
       setSelectedDistrict(district);
       if (district !== 'All') {
-        const firstInDistrict = clusters.find((c) => c.district === district);
-        if (firstInDistrict) setSelectedClusterId(firstInDistrict.id);
+        const inDistrict = clusters.filter((c) => c.district === district);
+        const firstPending = inDistrict.find((c) => c.officerStatus !== 'Accepted');
+        if (firstPending) {
+          setClusterQueueTab('pending');
+          setSelectedClusterId(firstPending.id);
+        } else if (inDistrict[0]) {
+          setClusterQueueTab('accepted');
+          setSelectedClusterId(inDistrict[0].id);
+        }
       }
     },
     [clusters]
+  );
+
+  const handleQueueTabChange = useCallback(
+    (tab: ClusterQueueTab) => {
+      setClusterQueueTab(tab);
+      const nextList = tab === 'pending' ? pendingClusters : acceptedClusters;
+      if (nextList[0]) {
+        setSelectedClusterId(nextList[0].id);
+      }
+    },
+    [pendingClusters, acceptedClusters]
   );
 
   const handleToggleStep = useCallback(
@@ -223,7 +289,7 @@ export function App() {
           nextCompleted
             ? 'Preventive action step verified complete.'
             : 'Preventive action step reopened.',
-          nextCompleted ? 'emerald' : 'navy'
+          nextCompleted ? 'green' : 'blue'
         );
       }
     },
@@ -244,22 +310,29 @@ export function App() {
             : c
         )
       );
+
+      // Move focus to the next remaining Pending cluster so the accepted card disappears cleanly from Pending
+      const remainingPending = pendingClusters.filter((c) => c.id !== clusterId);
+      if (remainingPending.length > 0) {
+        setSelectedClusterId(remainingPending[0].id);
+      }
+
       appendAuditEntry({
         clusterId,
         clusterTitle: target?.titleEn ?? clusterId,
         actionType: 'OFFICER_ACCEPTED',
         confidence: target?.confidence,
         piiRedactedCount: 0,
-        summary: `PHE Officer accepted root-cause diagnosis & preventive action plan for ${
+        summary: `PHE Officer accepted root-cause diagnosis for ${
           target?.ward ?? clusterId
-        }.`,
+        }; moved to Accepted section.`,
       });
       showToast(
-        `Diagnosis accepted for ${target?.ward ?? clusterId} & logged.`,
-        'emerald'
+        `Diagnosis accepted for ${target?.ward ?? clusterId} — moved to Accepted section.`,
+        'green'
       );
     },
-    [clusters, appendAuditEntry, showToast]
+    [clusters, pendingClusters, appendAuditEntry, showToast]
   );
 
   const handleEditPlan = useCallback(
@@ -285,7 +358,7 @@ export function App() {
         piiRedactedCount: 0,
         summary: `PHE Officer edited intervention plan note: "${newNotes}".`,
       });
-      showToast(`Intervention plan updated for ${target?.ward ?? clusterId}.`, 'navy');
+      showToast(`Intervention plan updated for ${target?.ward ?? clusterId}.`, 'blue');
     },
     [clusters, appendAuditEntry, showToast]
   );
@@ -305,6 +378,7 @@ export function App() {
             : c
         )
       );
+      setClusterQueueTab('pending');
       appendAuditEntry({
         clusterId,
         clusterTitle: target?.titleEn ?? clusterId,
@@ -313,10 +387,7 @@ export function App() {
         piiRedactedCount: 0,
         summary: `PHE Officer rejected AI diagnosis (${reason}) and routed to manual inspection.`,
       });
-      showToast(
-        `Diagnosis rejected & routed for manual PHE review.`,
-        'saffron'
-      );
+      showToast('Diagnosis rejected & routed for manual PHE review.', 'orange');
     },
     [clusters, appendAuditEntry, showToast]
   );
@@ -390,24 +461,43 @@ export function App() {
       });
 
       setSelectedDistrict('All');
+      setClusterQueueTab(
+        targetCluster?.officerStatus === 'Accepted' ? 'accepted' : 'pending'
+      );
       setSelectedClusterId(payload.matchedClusterId);
       showToast(
         `Ticket #${newTicketId} scrubbed (${payload.redaction.redactionCount} PII masked) & clustered.`,
-        'emerald'
+        'green'
       );
     },
     [clusters, appendAuditEntry, showToast]
   );
 
-  const handleInspectClusterFromSubView = useCallback((clusterId: string) => {
-    setSelectedDistrict('All');
-    setSelectedClusterId(clusterId);
-    setCopilotTab('evidence');
-    setActiveView('command-center');
-  }, []);
+  const handleFocusCluster = useCallback(
+    (clusterId: string) => {
+      const target = clusters.find((c) => c.id === clusterId);
+      if (target) {
+        setClusterQueueTab(
+          target.officerStatus === 'Accepted' ? 'accepted' : 'pending'
+        );
+      }
+      setSelectedClusterId(clusterId);
+      setCopilotTab('evidence');
+      setActiveView('command-center');
+    },
+    [clusters]
+  );
+
+  const handleInspectClusterFromSubView = useCallback(
+    (clusterId: string) => {
+      setSelectedDistrict('All');
+      handleFocusCluster(clusterId);
+    },
+    [handleFocusCluster]
+  );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8FC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F4F7FC] text-[#000000]">
       <Header
         language={language}
         onLanguageChange={setLanguage}
@@ -427,19 +517,32 @@ export function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-4 lg:py-5 flex flex-col gap-4 focus:outline-none"
+        className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-4 flex flex-col gap-4 focus:outline-none"
       >
         {activeView === 'command-center' && (
           <>
+            {/* Bhashini-Inspired Royal Blue Flagship Command Banner */}
+            <CommandHeroBanner
+              language={language}
+              selectedDistrict={selectedDistrict}
+              onDistrictChange={handleSelectDistrict}
+              districtTicketCounts={districtTicketCounts}
+              searchQuery={searchInput}
+              onSearchChange={setSearchInput}
+            />
+
+            {/* Single-Row 5-KPI Metric Ribbon (grid-cols-2 md:grid-cols-5) */}
             <KpiStrip kpi={kpiSnapshot} language={language} />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start flex-1">
-              {/* Left Column: MP Map + Hollow-Closure Detector */}
-              <section className="lg:col-span-4 flex flex-col gap-4">
+            {/* Balanced 12-Column Executive Workspace (5 + 3 + 4 on lg+ desktop, clean 2-col on md tablet) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-start flex-1">
+              {/* Left (5 cols on lg+): Live Interactive Leaflet OSM Map + Hollow-Closure Detector */}
+              <section className="md:col-span-2 lg:col-span-5 flex flex-col gap-4 min-w-0">
                 <MpHotspotMap
                   language={language}
                   selectedDistrict={selectedDistrict}
                   onSelectDistrict={handleSelectDistrict}
+                  onFocusCluster={handleFocusCluster}
                   clusters={clusters}
                   tickets={tickets}
                 />
@@ -451,10 +554,13 @@ export function App() {
                 />
               </section>
 
-              {/* Middle Column: Ranked Root-Cause Clusters */}
+              {/* Middle (3 cols): Ranked Root-Cause Clusters (Pending vs Accepted Sections) */}
               <ClusterFeed
                 language={language}
-                clusters={filteredAndSortedClusters}
+                queueTab={clusterQueueTab}
+                onQueueTabChange={handleQueueTabChange}
+                pendingClusters={pendingClusters}
+                acceptedClusters={acceptedClusters}
                 allTickets={tickets}
                 selectedClusterId={activeCluster.id}
                 onSelectCluster={(id) => setSelectedClusterId(id)}
@@ -468,7 +574,7 @@ export function App() {
                 }}
               />
 
-              {/* Right Column: Officer Decision Copilot */}
+              {/* Right (4 cols): Explainable AI Officer Decision Copilot */}
               <CopilotDrawer
                 key={activeCluster.id}
                 language={language}
@@ -500,6 +606,8 @@ export function App() {
           <TrendAlertsView
             language={language}
             alerts={trendAlerts}
+            clusters={clusters}
+            tickets={tickets}
             selectedDistrict={selectedDistrict}
             onInspectCluster={handleInspectClusterFromSubView}
           />
@@ -510,22 +618,22 @@ export function App() {
             language={language}
             auditEntries={auditEntries}
             onExportCsv={(count) =>
-              showToast(`Exported ${count} Zero-PII audit rows to CSV.`, 'emerald')
+              showToast(`Exported ${count} Zero-PII audit rows to CSV.`, 'green')
             }
           />
         )}
       </main>
 
-      <footer className="bg-[#0D1B3E] border-t border-[#1E3366] text-[#E2E8F0] px-4 lg:px-7 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <footer className="bg-[#072B6B] border-t-2 border-[#FF671F] text-[#FFFFFF] px-4 lg:px-7 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
-          <Info className="w-4 h-4 text-[#FF8C42] shrink-0" aria-hidden="true" />
-          <span>
+          <Info className="w-4 h-4 text-[#FFFFFF] shrink-0" aria-hidden="true" />
+          <span className="font-semibold">
             {language === 'hi'
               ? 'केवल परामर्श हेतु — नागरिकों या अधिकारियों के विरुद्ध कोई स्वचालित प्रतिकूल कार्रवाई नहीं। सभी आउटपुट ऑडिट हेतु दर्ज हैं।'
               : 'Advisory Only — Human-in-the-loop governance • No automated adverse action against citizens or officers.'}
           </span>
         </div>
-        <span className="text-[11px] font-medium text-[#CBD5E1]">
+        <span className="text-[11px] font-bold text-[#FFFFFF]">
           Government of Madhya Pradesh • CM Helpline 181 • PHE Shadow Pilot
         </span>
       </footer>
@@ -535,6 +643,18 @@ export function App() {
         onClose={() => setSimulateModalOpen(false)}
         clusters={clusters}
         onIngestRedactedTicket={handleIngestRedactedTicket}
+      />
+
+      <AdminReportPanel
+        open={adminPanelOpen}
+        onClose={() => setAdminPanelOpen(false)}
+        language={language}
+        kpi={kpiSnapshot}
+        hollowMetrics={hollowMetrics}
+        clusters={clusters}
+        tickets={tickets}
+        auditEntries={auditEntries}
+        onExportToast={(msg) => showToast(msg, 'green')}
       />
 
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
