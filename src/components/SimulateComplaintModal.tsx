@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { PILOT_DISTRICTS } from '../data/syntheticData';
 import { redactPII } from '../lib/piiRedactor';
+import { getOfficial181Reason } from '../lib/official181';
+import { Official181RedirectCard } from './Official181RedirectCard';
 import { RedactedText } from './RedactedText';
 import type { District, RedactionResult, RootCauseCluster } from '../types/domain';
 
@@ -100,9 +102,10 @@ export function SimulateComplaintModal({
   if (!open) return null;
 
   const liveRedaction = redactPII(rawText);
+  const redirectReason = getOfficial181Reason(rawText);
 
   const handleRunMatch = async () => {
-    if (!rawText.trim() || !ward.trim() || isSubmitting) return;
+    if (!rawText.trim() || !ward.trim() || isSubmitting || redirectReason) return;
 
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -178,7 +181,7 @@ export function SimulateComplaintModal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#072B6B] text-[#FFFFFF] hover:bg-[#D95300] transition-colors"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#D95300] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -201,7 +204,7 @@ export function SimulateComplaintModal({
                   setResult(null);
                   setErrorMsg(null);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-[#EBF2FF] text-[#000000] border border-[#BFD4F7] text-xs font-bold hover:bg-[#BFD4F7] transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#F2F6FD] text-[#000000] border border-[#D6E2F5] text-xs font-bold hover:bg-[#F2F6FD] transition-colors"
               >
                 {preset.label}
               </button>
@@ -215,7 +218,7 @@ export function SimulateComplaintModal({
               <select
                 value={district}
                 onChange={(e) => setDistrict(e.target.value as District)}
-                className="rounded-lg border border-[#BFD4F7] bg-[#FFFFFF] px-3 py-2 text-[13px] font-semibold text-[#000000] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
+                className="rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] px-3 py-2 text-[13px] font-semibold text-[#000000] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
               >
                 {PILOT_DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -232,7 +235,7 @@ export function SimulateComplaintModal({
                 value={ward}
                 onChange={(e) => setWard(e.target.value)}
                 placeholder="e.g. Ward 12, Vijay Nagar, Morar"
-                className="rounded-lg border border-[#BFD4F7] bg-[#FFFFFF] px-3 py-2 text-[13px] font-semibold text-[#000000] placeholder:text-[#111111] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
+                className="rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] px-3 py-2 text-[13px] font-semibold text-[#000000] placeholder:text-[#000000] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
               />
             </label>
           </div>
@@ -252,7 +255,7 @@ export function SimulateComplaintModal({
                   setErrorMsg(null);
                 }}
                 placeholder="Type or paste a CM Helpline 181 complaint containing name, phone, Aadhaar, or house no..."
-                className="w-full rounded-lg border border-[#BFD4F7] bg-[#FFFFFF] p-3 font-[family-name:var(--font-devanagari)] text-[13px] leading-5 text-[#000000] placeholder:text-[#111111] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
+                className="w-full rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] p-3 font-[family-name:var(--font-devanagari)] text-[13px] leading-5 text-[#000000] placeholder:text-[#000000] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
               />
             </label>
 
@@ -266,11 +269,11 @@ export function SimulateComplaintModal({
                   {liveRedaction.redactionCount} PII Masked
                 </span>
               </div>
-              <div className="h-full min-h-[124px] rounded-lg border border-[#9EDBB5] bg-[#EAF7EF] p-3 font-[family-name:var(--font-devanagari)] text-[13px] leading-5 text-[#000000] break-words">
+              <div className="h-full min-h-[124px] rounded-lg border border-[#D6E2F5] bg-[#EAF7EF] p-3 font-[family-name:var(--font-devanagari)] text-[13px] leading-5 text-[#000000] break-words">
                 {rawText.trim() ? (
                   <RedactedText text={liveRedaction.redactedText} animatePop />
                 ) : (
-                  <span className="text-[#111111]">
+                  <span className="text-[#000000]">
                     Masked output ([REDACTED_NAME], [REDACTED_PHONE], [REDACTED_ID],
                     [REDACTED_ADDRESS]) updates live as you type...
                   </span>
@@ -289,14 +292,18 @@ export function SimulateComplaintModal({
             </div>
           )}
 
+          <Official181RedirectCard
+            reason={redirectReason ?? (errorMsg ? 'error' : 'filing')}
+          />
+
           {result && (
             <div
               aria-live="polite"
-              className="rounded-lg border-2 border-[#0B3D91] bg-[#EBF2FF] p-4 flex flex-col gap-2"
+              className="rounded-lg border-2 border-[#0B3D91] bg-[#F2F6FD] p-4 flex flex-col gap-2"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#111111]">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#000000]">
                     Matched Root-Cause Cluster • {result.taxonomy.category}
                   </span>
                   <h3 className="font-display text-sm font-bold text-[#000000]">
@@ -304,7 +311,7 @@ export function SimulateComplaintModal({
                   </h3>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#BFD4F7] text-[#000000] text-xs font-bold tabular-nums">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] border border-[#D6E2F5] text-[#000000] text-xs font-bold tabular-nums">
                     {result.nearDuplicateCount} Near-Duplicates
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold tabular-nums">
@@ -313,7 +320,7 @@ export function SimulateComplaintModal({
                 </div>
               </div>
               <p className="text-xs text-[#000000]">{result.explanationEn}</p>
-              <p className="text-xs font-bold text-[#000000] bg-[#EAF7EF] border border-[#9EDBB5] rounded px-2.5 py-1.5">
+              <p className="text-xs font-bold text-[#000000] bg-[#EAF7EF] border border-[#D6E2F5] rounded px-2.5 py-1.5">
                 Redacted ticket added live to dashboard state &amp; Audit Log (engine:{' '}
                 {result.engineMode}).
               </p>
@@ -321,19 +328,19 @@ export function SimulateComplaintModal({
           )}
         </div>
 
-        <footer className="flex items-center justify-end gap-2.5 px-5 py-4 bg-[#F4F7FC] border-t border-[#BFD4F7]">
+        <footer className="flex items-center justify-end gap-2.5 px-5 py-4 bg-[#FFFFFF] border-t border-[#D6E2F5]">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg border border-[#0B3D91] bg-[#FFFFFF] text-[#000000] text-[13px] font-bold hover:bg-[#EBF2FF]"
+            className="px-4 py-2 rounded-lg border border-[#0B3D91] bg-[#FFFFFF] text-[#000000] text-[13px] font-bold hover:bg-[#F2F6FD]"
           >
             Close
           </button>
           <button
             type="button"
-            disabled={!rawText.trim() || !ward.trim() || isSubmitting}
+            disabled={!rawText.trim() || !ward.trim() || isSubmitting || Boolean(redirectReason)}
             onClick={() => void handleRunMatch()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D95300] text-[#FFFFFF] text-[13px] font-bold hover:bg-[#B84400] disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D95300] text-[#FFFFFF] text-[13px] font-bold hover:bg-[#D95300] disabled:opacity-50 transition-colors"
           >
             {isSubmitting ? (
               <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

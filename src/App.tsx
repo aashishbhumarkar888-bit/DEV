@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Info } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Info, Search } from 'lucide-react';
 import {
   INITIAL_AUDIT_LOG,
   INITIAL_CLUSTERS,
@@ -20,19 +20,35 @@ import type {
   RedactionResult,
   RootCauseCluster,
 } from './types/domain';
-import { AdminReportPanel } from './components/AdminReportPanel';
 import { ClusterFeed, type ClusterQueueTab } from './components/ClusterFeed';
-import { CommandHeroBanner } from './components/CommandHeroBanner';
 import { CopilotDrawer, type CopilotTab } from './components/CopilotDrawer';
-import { GovernanceAuditView } from './components/GovernanceAuditView';
 import { Header, type FontScale } from './components/Header';
-import { HollowClosureAuditView } from './components/HollowClosureAuditView';
 import { HollowClosureCard } from './components/HollowClosureCard';
 import { KpiStrip } from './components/KpiStrip';
 import { MpHotspotMap } from './components/MpHotspotMap';
 import { SimulateComplaintModal } from './components/SimulateComplaintModal';
 import { ToastBanner, type ToastMessage } from './components/ToastBanner';
-import { TrendAlertsView } from './components/TrendAlertsView';
+
+const AdminReportPanel = lazy(() =>
+  import('./components/AdminReportPanel').then((module) => ({
+    default: module.AdminReportPanel,
+  }))
+);
+const GovernanceAuditView = lazy(() =>
+  import('./components/GovernanceAuditView').then((module) => ({
+    default: module.GovernanceAuditView,
+  }))
+);
+const HollowClosureAuditView = lazy(() =>
+  import('./components/HollowClosureAuditView').then((module) => ({
+    default: module.HollowClosureAuditView,
+  }))
+);
+const TrendAlertsView = lazy(() =>
+  import('./components/TrendAlertsView').then((module) => ({
+    default: module.TrendAlertsView,
+  }))
+);
 
 export function App() {
   const [language, setLanguage] = useState<LanguageMode>('en');
@@ -497,7 +513,7 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F7FC] text-[#000000]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#000000]">
       <Header
         language={language}
         onLanguageChange={setLanguage}
@@ -517,27 +533,52 @@ export function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-4 flex flex-col gap-4 focus:outline-none"
+        className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-7 py-2 flex flex-col gap-3 focus:outline-none"
       >
         {activeView === 'command-center' && (
           <>
-            {/* Bhashini-Inspired Royal Blue Flagship Command Banner */}
-            <CommandHeroBanner
-              language={language}
-              selectedDistrict={selectedDistrict}
-              onDistrictChange={handleSelectDistrict}
-              districtTicketCounts={districtTicketCounts}
-              searchQuery={searchInput}
-              onSearchChange={setSearchInput}
-            />
-
-            {/* Single-Row 5-KPI Metric Ribbon (grid-cols-2 md:grid-cols-5) */}
             <KpiStrip kpi={kpiSnapshot} language={language} />
 
-            {/* Balanced 12-Column Executive Workspace (5 + 3 + 4 on lg+ desktop, clean 2-col on md tablet) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-start flex-1">
-              {/* Left (5 cols on lg+): Live Interactive Leaflet OSM Map + Hollow-Closure Detector */}
-              <section className="md:col-span-2 lg:col-span-5 flex flex-col gap-4 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div
+                role="group"
+                aria-label="Filter by pilot district"
+                className="flex max-w-full items-center gap-1 overflow-x-auto"
+              >
+                {(['All', ...PILOT_DISTRICTS] as DistrictFilter[]).map((district) => {
+                  const selected = selectedDistrict === district;
+                  return (
+                    <button
+                      key={district}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => handleSelectDistrict(district)}
+                      className={`shrink-0 rounded-md border border-[#D6E2F5] px-2 py-1 text-[11px] font-bold ${
+                        selected
+                          ? 'bg-[#0B3D91] text-[#FFFFFF]'
+                          : 'bg-[#FFFFFF] text-[#000000] hover:bg-[#F2F6FD]'
+                      }`}
+                    >
+                      {district === 'All' ? 'All 5' : district}
+                    </button>
+                  );
+                })}
+              </div>
+              <label className="relative min-w-[180px] flex-1 sm:max-w-xs">
+                <span className="sr-only">Search ward, root cause, or Hindi/English keyword</span>
+                <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#000000]" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={searchInput}
+                  onChange={(event) => setSearchInput(event.target.value)}
+                  placeholder="Search ward, cause, or हिंदी..."
+                  className="w-full rounded-md border border-[#D6E2F5] bg-[#FFFFFF] py-1.5 pl-8 pr-2 text-xs text-[#000000] placeholder:text-[#000000] focus:outline-none focus:ring-1 focus:ring-[#0B3D91]"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start flex-1">
+              <section className="md:col-span-5 flex flex-col gap-3 min-w-0">
                 <MpHotspotMap
                   language={language}
                   selectedDistrict={selectedDistrict}
@@ -554,7 +595,6 @@ export function App() {
                 />
               </section>
 
-              {/* Middle (3 cols): Ranked Root-Cause Clusters (Pending vs Accepted Sections) */}
               <ClusterFeed
                 language={language}
                 queueTab={clusterQueueTab}
@@ -574,7 +614,6 @@ export function App() {
                 }}
               />
 
-              {/* Right (4 cols): Explainable AI Officer Decision Copilot */}
               <CopilotDrawer
                 key={activeCluster.id}
                 language={language}
@@ -594,37 +633,43 @@ export function App() {
         )}
 
         {activeView === 'hollow-closure-audit' && (
-          <HollowClosureAuditView
-            language={language}
-            metrics={hollowMetrics}
-            selectedDistrict={selectedDistrict}
-            onInspectCluster={handleInspectClusterFromSubView}
-          />
+          <Suspense fallback={<div role="status">Loading audit view...</div>}>
+            <HollowClosureAuditView
+              language={language}
+              metrics={hollowMetrics}
+              selectedDistrict={selectedDistrict}
+              onInspectCluster={handleInspectClusterFromSubView}
+            />
+          </Suspense>
         )}
 
         {activeView === 'trend-alerts' && (
-          <TrendAlertsView
-            language={language}
-            alerts={trendAlerts}
-            clusters={clusters}
-            tickets={tickets}
-            selectedDistrict={selectedDistrict}
-            onInspectCluster={handleInspectClusterFromSubView}
-          />
+          <Suspense fallback={<div role="status">Loading alerts...</div>}>
+            <TrendAlertsView
+              language={language}
+              alerts={trendAlerts}
+              clusters={clusters}
+              tickets={tickets}
+              selectedDistrict={selectedDistrict}
+              onInspectCluster={handleInspectClusterFromSubView}
+            />
+          </Suspense>
         )}
 
         {activeView === 'governance-audit' && (
-          <GovernanceAuditView
-            language={language}
-            auditEntries={auditEntries}
-            onExportCsv={(count) =>
-              showToast(`Exported ${count} Zero-PII audit rows to CSV.`, 'green')
-            }
-          />
+          <Suspense fallback={<div role="status">Loading governance audit...</div>}>
+            <GovernanceAuditView
+              language={language}
+              auditEntries={auditEntries}
+              onExportCsv={(count) =>
+                showToast(`Exported ${count} Zero-PII audit rows to CSV.`, 'green')
+              }
+            />
+          </Suspense>
         )}
       </main>
 
-      <footer className="bg-[#072B6B] border-t-2 border-[#FF671F] text-[#FFFFFF] px-4 lg:px-7 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <footer className="bg-[#0B3D91] border-t-2 border-[#FF671F] text-[#FFFFFF] px-4 lg:px-7 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2">
           <Info className="w-4 h-4 text-[#FFFFFF] shrink-0" aria-hidden="true" />
           <span className="font-semibold">
@@ -645,17 +690,29 @@ export function App() {
         onIngestRedactedTicket={handleIngestRedactedTicket}
       />
 
-      <AdminReportPanel
-        open={adminPanelOpen}
-        onClose={() => setAdminPanelOpen(false)}
-        language={language}
-        kpi={kpiSnapshot}
-        hollowMetrics={hollowMetrics}
-        clusters={clusters}
-        tickets={tickets}
-        auditEntries={auditEntries}
-        onExportToast={(msg) => showToast(msg, 'green')}
-      />
+      {adminPanelOpen && (
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FFFFFF]/75">
+              <p role="status" className="rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] px-4 py-3 text-sm font-bold text-[#000000]">
+                Loading report...
+              </p>
+            </div>
+          }
+        >
+          <AdminReportPanel
+            open={adminPanelOpen}
+            onClose={() => setAdminPanelOpen(false)}
+            language={language}
+            kpi={kpiSnapshot}
+            hollowMetrics={hollowMetrics}
+            clusters={clusters}
+            tickets={tickets}
+            auditEntries={auditEntries}
+            onExportToast={(msg) => showToast(msg, 'green')}
+          />
+        </Suspense>
+      )}
 
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
     </div>

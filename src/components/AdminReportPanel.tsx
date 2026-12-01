@@ -158,7 +158,7 @@ export function AdminReportPanel({
                   `Exported full 5-district Executive Admin Report CSV (${districtRows.length} rows).`
                 );
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#046A38] text-[#FFFFFF] hover:bg-[#03522B] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#046A38] text-[#FFFFFF] hover:bg-[#046A38] text-xs font-bold transition-colors"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export Executive CSV</span>
@@ -172,7 +172,7 @@ export function AdminReportPanel({
                   `Exported ${auditEntries.length} immutable Zero-PII audit records.`
                 );
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#D95300] text-[#FFFFFF] hover:bg-[#B84400] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#D95300] text-[#FFFFFF] hover:bg-[#D95300] text-xs font-bold transition-colors"
             >
               <FileText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Export Audit CSV</span>
@@ -181,7 +181,7 @@ export function AdminReportPanel({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#EBF2FF] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFFFFF] text-[#000000] hover:bg-[#F2F6FD] text-xs font-bold transition-colors"
             >
               <Printer className="w-3.5 h-3.5 text-[#0B3D91]" aria-hidden="true" />
               <span>Print</span>
@@ -191,7 +191,7 @@ export function AdminReportPanel({
               type="button"
               onClick={onClose}
               aria-label="Close Admin Panel"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#072B6B] text-[#FFFFFF] hover:bg-[#D95300] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#D95300] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -199,68 +199,68 @@ export function AdminReportPanel({
         </header>
 
         {/* Scrollable Executive Analysis Body */}
-        <div className="p-5 overflow-y-auto flex flex-col gap-5 bg-[#F4F7FC]">
+        <div className="p-5 overflow-y-auto flex flex-col gap-5 bg-[#FFFFFF]">
           {/* Section 1: 6 Executive Metric Cards */}
           <section
             aria-label="Executive KPI summary"
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 shrink-0"
           >
             <div className="dpi-card p-3.5 border-t-[3px] border-t-[#0B3D91]">
-              <p className="text-[11px] font-bold uppercase text-[#111111]">Classification F1</p>
+              <p className="text-[11px] font-bold uppercase text-[#000000]">Classification F1</p>
               <p className="font-display text-2xl font-extrabold text-[#000000] tabular-nums mt-1">
                 {kpi.classificationF1.toFixed(1)}%
               </p>
-              <p className="text-[11px] font-semibold text-[#111111] mt-0.5">
+              <p className="text-[11px] font-semibold text-[#000000] mt-0.5">
                 {tickets.length} Total Tickets
               </p>
             </div>
 
             <div className="dpi-card p-3.5 border-t-[3px] border-t-[#046A38]">
-              <p className="text-[11px] font-bold uppercase text-[#111111]">Officer Acceptance</p>
+              <p className="text-[11px] font-bold uppercase text-[#000000]">Officer Acceptance</p>
               <p className="font-display text-2xl font-extrabold text-[#000000] tabular-nums mt-1">
                 {kpi.rootCauseAcceptancePct.toFixed(1)}%
               </p>
-              <p className="text-[11px] font-semibold text-[#111111] mt-0.5">
+              <p className="text-[11px] font-semibold text-[#000000] mt-0.5">
                 Human-in-the-Loop
               </p>
             </div>
 
             <div className="dpi-card p-3.5 border-t-[3px] border-t-[#D95300]">
-              <p className="text-[11px] font-bold uppercase text-[#111111]">Hollow-Closure Gap</p>
+              <p className="text-[11px] font-bold uppercase text-[#000000]">Hollow-Closure Gap</p>
               <p className="font-display text-2xl font-extrabold text-[#000000] tabular-nums mt-1">
                 -{hollowMetrics.hollowClosureGapPct.toFixed(1)}%
               </p>
-              <p className="text-[11px] font-semibold text-[#111111] mt-0.5">
+              <p className="text-[11px] font-semibold text-[#000000] mt-0.5">
                 {hollowMetrics.reopenedTickets.length} Reopened (14d)
               </p>
             </div>
 
             <div className="dpi-card p-3.5 border-t-[3px] border-t-[#D95300]">
-              <p className="text-[11px] font-bold uppercase text-[#111111]">Predictive Alerts</p>
+              <p className="text-[11px] font-bold uppercase text-[#000000]">Predictive Alerts</p>
               <p className="font-display text-2xl font-extrabold text-[#000000] tabular-nums mt-1">
                 {highRiskClustersTotal}/{clusters.length}
               </p>
-              <p className="text-[11px] font-semibold text-[#111111] mt-0.5">
+              <p className="text-[11px] font-semibold text-[#000000] mt-0.5">
                 High-Velocity Risk
               </p>
             </div>
 
             <div className="dpi-card p-3.5 border-t-[3px] border-t-[#046A38]">
-              <p className="text-[11px] font-bold uppercase text-[#111111]">Action Closure</p>
+              <p className="text-[11px] font-bold uppercase text-[#000000]">Action Closure</p>
               <p className="font-display text-2xl font-extrabold text-[#000000] tabular-nums mt-1">
                 {kpi.actionClosureRatePct.toFixed(1)}%
               </p>
-              <p className="text-[11px] font-semibold text-[#111111] mt-0.5">
+              <p className="text-[11px] font-semibold text-[#000000] mt-0.5">
                 {kpi.completedSteps}/{kpi.totalSteps} Steps Closed
               </p>
             </div>
 
             <div className="dpi-card p-3.5 border-t-[3px] border-t-[#0B3D91]">
-              <p className="text-[11px] font-bold uppercase text-[#111111]">Zero-PII Scrubbed</p>
+              <p className="text-[11px] font-bold uppercase text-[#000000]">Zero-PII Scrubbed</p>
               <p className="font-display text-2xl font-extrabold text-[#000000] tabular-nums mt-1">
                 {languageStats.totalPiiRedacted}
               </p>
-              <p className="text-[11px] font-semibold text-[#111111] mt-0.5">
+              <p className="text-[11px] font-semibold text-[#000000] mt-0.5">
                 100% Redacted
               </p>
             </div>
@@ -268,7 +268,7 @@ export function AdminReportPanel({
 
           {/* Section 2: District Performance & Hollow-Closure Matrix */}
           <article className="dpi-card overflow-hidden shrink-0">
-            <header className="px-4 py-3 bg-[#EBF2FF] border-b border-[#BFD4F7] flex items-center justify-between gap-2">
+            <header className="px-4 py-3 bg-[#F2F6FD] border-b border-[#D6E2F5] flex items-center justify-between gap-2">
               <h3 className="font-display text-sm font-bold text-[#000000]">
                 1. Five-District Executive Performance &amp; Hollow-Closure Matrix
               </h3>
@@ -279,7 +279,7 @@ export function AdminReportPanel({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F4F7FC] border-b border-[#BFD4F7] text-xs font-bold text-[#000000]">
+                  <tr className="bg-[#FFFFFF] border-b border-[#D6E2F5] text-xs font-bold text-[#000000]">
                     <th className="py-2.5 px-4">District</th>
                     <th className="py-2.5 px-4 text-right">Tickets</th>
                     <th className="py-2.5 px-4 text-right">Raw Closure %</th>
@@ -290,9 +290,9 @@ export function AdminReportPanel({
                     <th className="py-2.5 px-4 text-right">Officer Verified</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#BFD4F7] bg-[#FFFFFF] text-xs">
+                <tbody className="divide-y divide-[#D6E2F5] bg-[#FFFFFF] text-xs">
                   {districtRows.map((row) => (
-                    <tr key={row.district} className="hover:bg-[#EBF2FF]/50">
+                    <tr key={row.district} className="hover:bg-[#F2F6FD]/50">
                       <td className="py-2.5 px-4 font-bold text-[#000000]">{row.district}</td>
                       <td className="py-2.5 px-4 text-right font-semibold text-[#000000] tabular-nums">
                         {row.totalTickets}
@@ -309,7 +309,7 @@ export function AdminReportPanel({
                             row.hollowClosureGapPct >= 20
                               ? 'bg-[#D95300] text-[#FFFFFF]'
                               : row.hollowClosureGapPct > 0
-                              ? 'bg-[#FFF2E8] text-[#000000] border border-[#FFBA8A]'
+                              ? 'bg-[#FFF2E8] text-[#000000] border border-[#D6E2F5]'
                               : 'bg-[#046A38] text-[#FFFFFF]'
                           }`}
                         >
@@ -334,7 +334,7 @@ export function AdminReportPanel({
 
           {/* Section 3: Root-Cause Cluster Predictive Risk & Intervention Table */}
           <article className="dpi-card overflow-hidden shrink-0">
-            <header className="px-4 py-3 bg-[#EBF2FF] border-b border-[#BFD4F7] flex items-center justify-between gap-2">
+            <header className="px-4 py-3 bg-[#F2F6FD] border-b border-[#D6E2F5] flex items-center justify-between gap-2">
               <h3 className="font-display text-sm font-bold text-[#000000]">
                 2. Root-Cause Cluster Predictive Risk &amp; Intervention Analysis
               </h3>
@@ -345,7 +345,7 @@ export function AdminReportPanel({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F4F7FC] border-b border-[#BFD4F7] text-xs font-bold text-[#000000]">
+                  <tr className="bg-[#FFFFFF] border-b border-[#D6E2F5] text-xs font-bold text-[#000000]">
                     <th className="py-2.5 px-4">Cluster &amp; Location</th>
                     <th className="py-2.5 px-4 text-right">48h Velocity</th>
                     <th className="py-2.5 px-4 text-right">Predictive Risk</th>
@@ -354,7 +354,7 @@ export function AdminReportPanel({
                     <th className="py-2.5 px-4 text-right">Officer Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#BFD4F7] bg-[#FFFFFF] text-xs">
+                <tbody className="divide-y divide-[#D6E2F5] bg-[#FFFFFF] text-xs">
                   {clusterAnalysisRows.map(
                     ({
                       cluster,
@@ -364,10 +364,10 @@ export function AdminReportPanel({
                       completedSteps,
                       totalSteps,
                     }) => (
-                      <tr key={cluster.id} className="hover:bg-[#EBF2FF]/50">
+                      <tr key={cluster.id} className="hover:bg-[#F2F6FD]/50">
                         <td className="py-2.5 px-4">
                           <p className="font-bold text-[#000000]">{cluster.titleEn}</p>
-                          <p className="text-[11px] font-medium text-[#111111]">
+                          <p className="text-[11px] font-medium text-[#000000]">
                             {cluster.id} • {cluster.district}, {cluster.ward}
                           </p>
                         </td>
@@ -380,8 +380,8 @@ export function AdminReportPanel({
                               predictive.level === 'High'
                                 ? 'bg-[#D95300] text-[#FFFFFF]'
                                 : predictive.level === 'Elevated'
-                                ? 'bg-[#FFF2E8] text-[#000000] border border-[#FFBA8A]'
-                                : 'bg-[#EAF7EF] text-[#000000] border border-[#9EDBB5]'
+                                ? 'bg-[#FFF2E8] text-[#000000] border border-[#D6E2F5]'
+                                : 'bg-[#EAF7EF] text-[#000000] border border-[#D6E2F5]'
                             }`}
                           >
                             <Flame
@@ -410,7 +410,7 @@ export function AdminReportPanel({
                                 ? 'bg-[#0B3D91] text-[#FFFFFF]'
                                 : cluster.officerStatus === 'Rejected'
                                 ? 'bg-[#D95300] text-[#FFFFFF]'
-                                : 'bg-[#F4F7FC] text-[#000000] border border-[#BFD4F7]'
+                                : 'bg-[#FFFFFF] text-[#000000] border border-[#D6E2F5]'
                             }`}
                           >
                             {cluster.officerStatus}
@@ -434,20 +434,20 @@ export function AdminReportPanel({
                 </h3>
               </div>
               <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="rounded-lg bg-[#EBF2FF] border border-[#BFD4F7] p-2.5">
-                  <p className="text-[11px] font-bold text-[#111111]">Hindi (देवनागरी)</p>
+                <div className="rounded-lg bg-[#F2F6FD] border border-[#D6E2F5] p-2.5">
+                  <p className="text-[11px] font-bold text-[#000000]">Hindi (देवनागरी)</p>
                   <p className="font-display text-xl font-extrabold text-[#000000] tabular-nums">
                     {languageStats.hi}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#FFF2E8] border border-[#FFBA8A] p-2.5">
-                  <p className="text-[11px] font-bold text-[#111111]">Hinglish</p>
+                <div className="rounded-lg bg-[#FFF2E8] border border-[#D6E2F5] p-2.5">
+                  <p className="text-[11px] font-bold text-[#000000]">Hinglish</p>
                   <p className="font-display text-xl font-extrabold text-[#000000] tabular-nums">
                     {languageStats.hinglish}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#EAF7EF] border border-[#9EDBB5] p-2.5">
-                  <p className="text-[11px] font-bold text-[#111111]">English</p>
+                <div className="rounded-lg bg-[#EAF7EF] border border-[#D6E2F5] p-2.5">
+                  <p className="text-[11px] font-bold text-[#000000]">English</p>
                   <p className="font-display text-xl font-extrabold text-[#000000] tabular-nums">
                     {languageStats.en}
                   </p>
@@ -463,15 +463,15 @@ export function AdminReportPanel({
                 </h3>
               </div>
               <ul className="text-xs font-semibold text-[#000000] space-y-1.5">
-                <li className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#EAF7EF] border border-[#9EDBB5]">
+                <li className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#EAF7EF] border border-[#D6E2F5]">
                   <span>Zero-PII Pre-Ingestion Redaction</span>
                   <span className="font-bold">100% Enforced</span>
                 </li>
-                <li className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#EBF2FF] border border-[#BFD4F7]">
+                <li className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#F2F6FD] border border-[#D6E2F5]">
                   <span>Immutable Audit Entries Logged</span>
                   <span className="font-bold tabular-nums">{auditEntries.length}</span>
                 </li>
-                <li className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#EAF7EF] border border-[#9EDBB5]">
+                <li className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#EAF7EF] border border-[#D6E2F5]">
                   <span>Automated Adverse Citizen/Officer Actions</span>
                   <span className="font-bold">0 (Strictly Disabled)</span>
                 </li>

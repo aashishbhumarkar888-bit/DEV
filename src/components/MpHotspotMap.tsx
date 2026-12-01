@@ -225,7 +225,7 @@ export function MpHotspotMap({
       const clusterLine = document.createElement('div');
       clusterLine.style.fontSize = '11.5px';
       clusterLine.style.fontWeight = '600';
-      clusterLine.style.color = '#111111';
+      clusterLine.style.color = '#000000';
       clusterLine.textContent = stat.topClusterTitle;
 
       const statsLine = document.createElement('div');
@@ -234,8 +234,8 @@ export function MpHotspotMap({
       statsLine.style.color = '#000000';
       statsLine.style.padding = '4px 8px';
       statsLine.style.borderRadius = '6px';
-      statsLine.style.backgroundColor = '#EBF2FF';
-      statsLine.style.border = '1px solid #BFD4F7';
+      statsLine.style.backgroundColor = '#F2F6FD';
+      statsLine.style.border = '1px solid #D6E2F5';
       statsLine.textContent = `${stat.ticketCount} Tickets • ${stat.repeatCount} Reopened (14d)`;
 
       popupRoot.appendChild(topRow);
@@ -330,7 +330,7 @@ export function MpHotspotMap({
       </header>
 
       {/* Live Leaflet OpenStreetMap Canvas (isolated stacking context so modals/header stay above) */}
-      <div className="relative isolate z-0 w-full h-[340px] bg-[#EBF2FF]">
+      <div className="relative isolate z-0 w-full h-[340px] bg-[#F2F6FD]">
         <div
           ref={mapContainerRef}
           aria-label="Interactive Madhya Pradesh OpenStreetMap water grievance hotspot map"
@@ -341,21 +341,21 @@ export function MpHotspotMap({
         <button
           type="button"
           onClick={handleResetView}
-          className="absolute top-3 right-3 z-[450] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border-2 border-[#0B3D91] text-[#000000] text-[11px] font-bold hover:bg-[#EBF2FF] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] transition-colors"
+          className="absolute top-3 right-3 z-[450] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border-2 border-[#0B3D91] text-[#000000] text-[11px] font-bold hover:bg-[#F2F6FD] shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5 text-[#0B3D91]" aria-hidden="true" />
-          <span>{language === 'hi' ? 'MP दृश्य रीसेट' : 'Reset MP View'}</span>
+          <span>{language === 'hi' ? 'MP दृश्य रीसेट' : 'Reset View'}</span>
         </button>
 
         {tileNotice && (
-          <div className="absolute bottom-8 left-3 z-[450] px-2.5 py-1 rounded-md bg-[#FFF2E8] border border-[#FFBA8A] text-[11px] font-bold text-[#000000]">
+          <div className="absolute bottom-8 left-3 z-[450] px-2.5 py-1 rounded-md bg-[#FFF2E8] border border-[#D6E2F5] text-[11px] font-bold text-[#000000]">
             Offline map tiles fallback active — all 5 MP city markers remain interactive.
           </div>
         )}
       </div>
 
       {/* Map Legend & Quick District FlyTo Bar */}
-      <footer className="px-3.5 py-2.5 bg-[#FFFFFF] border-t border-[#BFD4F7] flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#000000]">
+      <footer className="px-3.5 py-2.5 bg-[#FFFFFF] border-t border-[#D6E2F5] flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#000000]">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#D95300]" aria-hidden="true" />
@@ -371,7 +371,7 @@ export function MpHotspotMap({
           </span>
         </div>
 
-        <span className="text-[10.5px] font-bold text-[#111111]">
+        <span className="text-[10.5px] font-bold text-[#000000]">
           {selectedDistrict === 'All' ? 'MP State View' : `Focused: ${selectedDistrict}`}
         </span>
       </footer>

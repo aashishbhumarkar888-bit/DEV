@@ -13,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { computePredictiveHollowRisk } from '../lib/predictiveRisk';
+import { Official181RedirectCard } from './Official181RedirectCard';
 import { RedactedText } from './RedactedText';
 import type {
   AuditEntry,
@@ -206,16 +207,15 @@ export function CopilotDrawer({
   return (
     <aside
       aria-label="Officer Decision Copilot"
-      className="md:col-span-1 lg:col-span-4 dpi-card flex flex-col overflow-hidden animate-fade-slide-up min-w-0"
+      className="md:col-span-4 dpi-card flex flex-col overflow-hidden animate-fade-slide-up min-w-0"
     >
-      {/* Solid Ashoka Blue Header + White Text + India Green Confidence Pill */}
-      <header className="bg-[#0B3D91] text-[#FFFFFF] px-4 py-3.5 flex flex-col gap-2">
+      <header className="bg-[#FFFFFF] text-[#000000] border-b border-[#D6E2F5] px-3 py-2.5 flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-[#D95300] text-[#FFFFFF] flex items-center justify-center shrink-0">
+            <div className="w-6 h-6 rounded-md bg-[#0B3D91] text-[#FFFFFF] flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" aria-hidden="true" />
             </div>
-            <h2 className="font-display text-[15px] font-bold text-[#FFFFFF] leading-snug">
+            <h2 className="font-display text-sm font-bold text-[#000000] leading-snug">
               {language === 'hi' ? 'अधिकारी निर्णय कोपायलट' : 'Officer Decision Copilot'}
             </h2>
           </div>
@@ -225,16 +225,22 @@ export function CopilotDrawer({
           </span>
         </div>
 
-        <p className="text-xs font-medium text-[#FFFFFF] truncate">
+        <p className="text-[11px] font-medium text-[#000000] truncate">
           {cluster.district} • {cluster.ward} — {language === 'hi' ? cluster.titleHi : cluster.titleEn}
         </p>
       </header>
+
+        {cluster.officerStatus === 'Rejected' && (
+          <div className="bg-[#FFFFFF] px-3 pt-3">
+            <Official181RedirectCard reason="rejected" />
+          </div>
+        )}
 
       {/* 3 Underline Tabs: Black text + 3px Saffron Orange active underline */}
       <div
         role="tablist"
         aria-label="Copilot inspection tabs"
-        className="grid grid-cols-3 bg-[#FFFFFF] border-b border-[#BFD4F7]"
+        className="grid grid-cols-3 bg-[#FFFFFF] border-b border-[#D6E2F5]"
       >
         <button
           type="button"
@@ -245,8 +251,8 @@ export function CopilotDrawer({
           onClick={() => onTabChange('evidence')}
           className={`min-h-10 px-1.5 py-2 border-b-[3px] text-[11.5px] xl:text-xs font-bold truncate text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] ${
             activeTab === 'evidence'
-              ? 'border-[#FF671F] bg-[#EBF2FF] text-[#000000]'
-              : 'border-transparent text-[#111111] hover:bg-[#F4F7FC]'
+              ? 'border-[#FF671F] bg-[#F2F6FD] text-[#000000]'
+              : 'border-transparent text-[#000000] hover:bg-[#FFFFFF]'
           }`}
         >
           Evidence &amp; Plan
@@ -262,8 +268,8 @@ export function CopilotDrawer({
           onClick={() => onTabChange('tickets')}
           className={`min-h-10 px-1.5 py-2 border-b-[3px] text-xs font-bold whitespace-nowrap text-center tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] ${
             activeTab === 'tickets'
-              ? 'border-[#FF671F] bg-[#EBF2FF] text-[#000000]'
-              : 'border-transparent text-[#111111] hover:bg-[#F4F7FC]'
+              ? 'border-[#FF671F] bg-[#F2F6FD] text-[#000000]'
+              : 'border-transparent text-[#000000] hover:bg-[#FFFFFF]'
           }`}
         >
           Tickets ({clusterTickets.length})
@@ -278,8 +284,8 @@ export function CopilotDrawer({
           onClick={() => onTabChange('audit')}
           className={`min-h-10 px-1.5 py-2 border-b-[3px] text-xs font-bold whitespace-nowrap text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] ${
             activeTab === 'audit'
-              ? 'border-[#FF671F] bg-[#EBF2FF] text-[#000000]'
-              : 'border-transparent text-[#111111] hover:bg-[#F4F7FC]'
+              ? 'border-[#FF671F] bg-[#F2F6FD] text-[#000000]'
+              : 'border-transparent text-[#000000] hover:bg-[#FFFFFF]'
           }`}
         >
           Audit Trail
@@ -296,7 +302,7 @@ export function CopilotDrawer({
         >
           {/* Predictive Hollow-Closure Risk Callout */}
           {predictiveRisk.showPredictiveTag && (
-            <div className="rounded-lg bg-[#FFF2E8] border border-[#FFBA8A] border-l-4 border-l-[#D95300] px-3 py-2 flex items-start gap-2">
+            <div className="rounded-lg bg-[#FFF2E8] border border-[#D6E2F5] border-l-4 border-l-[#D95300] px-3 py-2 flex items-start gap-2">
               <Flame className="w-4 h-4 text-[#D95300] shrink-0 mt-0.5" aria-hidden="true" />
               <div className="text-xs text-[#000000]">
                 <strong className="font-bold">
@@ -312,7 +318,7 @@ export function CopilotDrawer({
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {language === 'hi' ? 'A. क्लस्टरिंग के कारण' : 'A. Why Clustered?'}
             </h3>
-            <ul className="flex flex-col gap-1.5 text-[12.5px] leading-5 text-[#111111]">
+            <ul className="flex flex-col gap-1.5 text-[12.5px] leading-5 text-[#000000]">
               {(language === 'hi'
                 ? cluster.evidenceBulletsHi
                 : cluster.evidenceBulletsEn
@@ -338,7 +344,7 @@ export function CopilotDrawer({
                 PII Redacted
               </span>
             </div>
-            <div className="rounded-lg bg-[#EAF7EF] border border-[#9EDBB5] border-l-4 border-l-[#046A38] p-3 font-mono text-xs leading-relaxed text-[#000000] break-words">
+            <div className="rounded-lg bg-[#EAF7EF] border border-[#D6E2F5] border-l-4 border-l-[#046A38] p-3 font-mono text-xs leading-relaxed text-[#000000] break-words">
               {sampleSnippets[0] ? (
                 <RedactedText text={sampleSnippets[0]} />
               ) : (
@@ -354,7 +360,7 @@ export function CopilotDrawer({
                 ? 'C. निवारक कार्य योजना'
                 : 'C. Preventive Action Checklist'}
             </h3>
-            <div className="rounded-lg border border-[#BFD4F7] bg-[#F4F7FC] p-3 flex flex-col gap-2">
+            <div className="rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] p-3 flex flex-col gap-2">
               {cluster.preventiveSteps.map((step) => (
                 <label
                   key={step.id}
@@ -380,13 +386,13 @@ export function CopilotDrawer({
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
                 {language === 'hi' ? 'D. अधिकारी निर्णय' : 'D. Officer Feedback Loop'}
               </h3>
-              <span className="text-xs font-bold text-[#000000] px-2 py-0.5 rounded bg-[#EBF2FF] border border-[#BFD4F7]">
+              <span className="text-xs font-bold text-[#000000] px-2 py-0.5 rounded bg-[#F2F6FD] border border-[#D6E2F5]">
                 Status: {cluster.officerStatus}
               </span>
             </div>
 
             {cluster.officerNotes && (
-              <p className="text-xs bg-[#EBF2FF] border border-[#BFD4F7] rounded-lg px-3 py-2 text-[#000000]">
+              <p className="text-xs bg-[#F2F6FD] border border-[#D6E2F5] rounded-lg px-3 py-2 text-[#000000]">
                 <strong>Officer Note:</strong> {cluster.officerNotes}
               </p>
             )}
@@ -415,7 +421,7 @@ export function CopilotDrawer({
                       'Diagnosis accepted & moved to Accepted section.'
                     );
                   }}
-                  className="min-h-10 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#046A38] text-[#FFFFFF] hover:bg-[#03522B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#046A38] text-[13px] font-bold transition-colors"
+                  className="min-h-10 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-[#046A38] text-[#FFFFFF] hover:bg-[#046A38] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#046A38] text-[13px] font-bold transition-colors"
                 >
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{language === 'hi' ? 'निदान स्वीकार करें' : 'Accept Diagnosis'}</span>
@@ -429,7 +435,7 @@ export function CopilotDrawer({
                     setEditMode((v) => !v);
                     setRejectMode(false);
                   }}
-                  className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#072B6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] text-xs font-bold transition-colors"
+                  className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#0B3D91] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] text-xs font-bold transition-colors"
                 >
                   <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Edit Plan</span>
@@ -440,7 +446,7 @@ export function CopilotDrawer({
                     setRejectMode((v) => !v);
                     setEditMode(false);
                   }}
-                  className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#D95300] text-[#FFFFFF] hover:bg-[#B84400] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D95300] text-xs font-bold transition-colors"
+                  className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#D95300] text-[#FFFFFF] hover:bg-[#D95300] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D95300] text-xs font-bold transition-colors"
                 >
                   <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Reject</span>
@@ -457,7 +463,7 @@ export function CopilotDrawer({
                   setEditMode(false);
                   setFeedbackBanner('Officer plan edit saved & logged.');
                 }}
-                className="flex flex-col gap-2 p-3 rounded-lg bg-[#EBF2FF] border border-[#BFD4F7]"
+                className="flex flex-col gap-2 p-3 rounded-lg bg-[#F2F6FD] border border-[#D6E2F5]"
               >
                 <label className="text-xs font-bold text-[#000000]" htmlFor="edit-plan-notes">
                   Modify Root-Cause / Field Plan Note
@@ -473,13 +479,13 @@ export function CopilotDrawer({
                   <button
                     type="button"
                     onClick={() => setEditMode(false)}
-                    className="px-2.5 py-1 rounded bg-[#FFFFFF] border border-[#BFD4F7] text-xs font-bold text-[#000000] hover:bg-[#F4F7FC]"
+                    className="px-2.5 py-1 rounded bg-[#FFFFFF] border border-[#D6E2F5] text-xs font-bold text-[#000000] hover:bg-[#FFFFFF]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-3 py-1 rounded bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#072B6B]"
+                    className="px-3 py-1 rounded bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#0B3D91]"
                   >
                     Save Edit
                   </button>
@@ -497,7 +503,7 @@ export function CopilotDrawer({
                   setRejectReason('');
                   setFeedbackBanner('Diagnosis rejected & flagged for manual PHE review.');
                 }}
-                className="flex flex-col gap-2 p-3 rounded-lg bg-[#FFF2E8] border border-[#FFBA8A]"
+                className="flex flex-col gap-2 p-3 rounded-lg bg-[#FFF2E8] border border-[#D6E2F5]"
               >
                 <label className="text-xs font-bold text-[#000000]" htmlFor="reject-reason-input">
                   Reason for Rejecting AI Diagnosis
@@ -508,19 +514,19 @@ export function CopilotDrawer({
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder="e.g. Feeder issue resolved by Discom..."
-                  className="w-full rounded-md border border-[#D95300] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#000000] placeholder:text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#D95300]"
+                  className="w-full rounded-md border border-[#D95300] bg-[#FFFFFF] px-2.5 py-1.5 text-xs text-[#000000] placeholder:text-[#000000] focus:outline-none focus:ring-2 focus:ring-[#D95300]"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setRejectMode(false)}
-                    className="px-2.5 py-1 rounded bg-[#FFFFFF] border border-[#FFBA8A] text-xs font-bold text-[#000000] hover:bg-[#F4F7FC]"
+                    className="px-2.5 py-1 rounded bg-[#FFFFFF] border border-[#D6E2F5] text-xs font-bold text-[#000000] hover:bg-[#FFFFFF]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="px-3 py-1 rounded bg-[#D95300] text-[#FFFFFF] text-xs font-bold hover:bg-[#B84400]"
+                    className="px-3 py-1 rounded bg-[#D95300] text-[#FFFFFF] text-xs font-bold hover:bg-[#D95300]"
                   >
                     Confirm Reject
                   </button>
@@ -532,7 +538,7 @@ export function CopilotDrawer({
               <p
                 role="status"
                 aria-live="polite"
-                className="text-xs font-bold text-[#000000] bg-[#EAF7EF] border border-[#9EDBB5] rounded-md px-2.5 py-1.5"
+                className="text-xs font-bold text-[#000000] bg-[#EAF7EF] border border-[#D6E2F5] rounded-md px-2.5 py-1.5"
               >
                 {feedbackBanner}
               </p>
@@ -540,7 +546,7 @@ export function CopilotDrawer({
           </section>
 
           {/* E. Dynamic Officer Copilot Chat */}
-          <section className="flex flex-col gap-2 pt-3 border-t border-[#BFD4F7]">
+          <section className="flex flex-col gap-2 pt-3 border-t border-[#D6E2F5]">
             <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#000000]">
               {language === 'hi' ? 'E. कोपायलट से पूछें...' : 'E. Ask Copilot...'}
             </h3>
@@ -550,7 +556,7 @@ export function CopilotDrawer({
                   key={chip}
                   type="button"
                   onClick={() => void runCopilotQuery(chip)}
-                  className="px-2.5 py-1 rounded-full bg-[#EBF2FF] hover:bg-[#BFD4F7] text-[11px] font-bold text-[#000000] border border-[#BFD4F7] transition-colors"
+                  className="px-2.5 py-1 rounded-full bg-[#F2F6FD] hover:bg-[#F2F6FD] text-[11px] font-bold text-[#000000] border border-[#D6E2F5] transition-colors"
                 >
                   {chip}
                 </button>
@@ -560,7 +566,7 @@ export function CopilotDrawer({
             {copilotResponse && (
               <div
                 aria-live="polite"
-                className="rounded-lg bg-[#EBF2FF] border border-[#0B3D91] p-3 flex flex-col gap-2 text-xs text-[#000000]"
+                className="rounded-lg bg-[#F2F6FD] border border-[#0B3D91] p-3 flex flex-col gap-2 text-xs text-[#000000]"
               >
                 <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#000000]">
                   <span>
@@ -572,7 +578,7 @@ export function CopilotDrawer({
                 </div>
                 <p className="leading-relaxed text-[#000000]">{copilotResponse.answer}</p>
                 {copilotResponse.suggestedActions.length > 0 && (
-                  <ul className="list-disc pl-4 space-y-0.5 text-[#111111]">
+                  <ul className="list-disc pl-4 space-y-0.5 text-[#000000]">
                     {copilotResponse.suggestedActions.slice(0, 3).map((act, i) => (
                       <li key={i}>{act}</li>
                     ))}
@@ -582,13 +588,16 @@ export function CopilotDrawer({
             )}
 
             {copilotError && (
-              <div
-                role="alert"
-                className="rounded-lg bg-[#FFF2E8] border border-[#D95300] p-2.5 text-xs font-semibold text-[#000000] flex items-start gap-2"
-              >
-                <AlertCircle className="w-4 h-4 text-[#D95300] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{copilotError}</span>
-              </div>
+              <>
+                <div
+                  role="alert"
+                  className="rounded-lg bg-[#FFF2E8] border border-[#D95300] p-2.5 text-xs font-semibold text-[#000000] flex items-start gap-2"
+                >
+                  <AlertCircle className="w-4 h-4 text-[#D95300] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{copilotError}</span>
+                </div>
+                <Official181RedirectCard reason="error" />
+              </>
             )}
 
             <form
@@ -607,7 +616,7 @@ export function CopilotDrawer({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={`Ask Copilot in EN or हिंदी about ${cluster.ward}...`}
-                className="min-h-10 flex-1 min-w-0 rounded-lg border border-[#BFD4F7] bg-[#FFFFFF] px-3 py-2 text-[13px] text-[#000000] placeholder:text-[#111111] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
+                className="min-h-10 flex-1 min-w-0 rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] px-3 py-2 text-[13px] text-[#000000] placeholder:text-[#000000] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
               />
               <button
                 type="button"
@@ -621,10 +630,10 @@ export function CopilotDrawer({
                 }
                 className={`min-h-10 inline-flex items-center justify-center px-2.5 py-2 rounded-lg border shrink-0 transition-colors ${
                   !voiceConsented
-                    ? 'border-[#BFD4F7] bg-[#F4F7FC] text-[#111111] opacity-60 cursor-not-allowed'
+                    ? 'border-[#D6E2F5] bg-[#FFFFFF] text-[#000000] opacity-60 cursor-not-allowed'
                     : isListening
                     ? 'border-[#D95300] bg-[#D95300] text-[#FFFFFF]'
-                    : 'border-[#0B3D91] bg-[#EBF2FF] text-[#000000] hover:bg-[#BFD4F7]'
+                    : 'border-[#0B3D91] bg-[#F2F6FD] text-[#000000] hover:bg-[#F2F6FD]'
                 }`}
               >
                 {isListening ? (
@@ -637,7 +646,7 @@ export function CopilotDrawer({
                 type="submit"
                 disabled={isLoading || !query.trim()}
                 aria-label="Send query to Copilot"
-                className="min-h-10 inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#072B6B] disabled:opacity-50 shrink-0 transition-colors"
+                className="min-h-10 inline-flex items-center justify-center px-3 py-2 rounded-lg bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#0B3D91] disabled:opacity-50 shrink-0 transition-colors"
               >
                 {isLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -647,7 +656,7 @@ export function CopilotDrawer({
               </button>
             </form>
 
-            <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#111111] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#000000] cursor-pointer">
               <input
                 type="checkbox"
                 checked={voiceConsented}
@@ -671,14 +680,14 @@ export function CopilotDrawer({
           aria-labelledby="tab-tickets"
           className="p-4 flex flex-col gap-3 max-h-[620px] overflow-y-auto bg-[#FFFFFF]"
         >
-          <p className="text-xs font-semibold text-[#111111]">
+          <p className="text-xs font-semibold text-[#000000]">
             Showing {clusterTickets.length} Zero-PII redacted 181 tickets in{' '}
             <strong className="text-[#000000]">{cluster.ward}</strong>:
           </p>
           {clusterTickets.map((ticket) => (
             <div
               key={ticket.id}
-              className="rounded-lg border border-[#BFD4F7] bg-[#F4F7FC] p-3 flex flex-col gap-1.5"
+              className="rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] p-3 flex flex-col gap-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-[#000000]">
@@ -689,7 +698,7 @@ export function CopilotDrawer({
                     ticket.repeatWithin14Days
                       ? 'bg-[#D95300] text-[#FFFFFF]'
                       : ticket.status === 'Open'
-                      ? 'bg-[#FFF2E8] text-[#000000] border border-[#FFBA8A]'
+                      ? 'bg-[#FFF2E8] text-[#000000] border border-[#D6E2F5]'
                       : 'bg-[#046A38] text-[#FFFFFF]'
                   }`}
                 >
@@ -701,7 +710,7 @@ export function CopilotDrawer({
               <p className="font-mono text-xs leading-relaxed text-[#000000] break-words">
                 <RedactedText text={ticket.redactedText} />
               </p>
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#111111]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#000000]">
                 <span>{ticket.category}</span>
                 <span className="tabular-nums">SLA: {ticket.slaHours}h</span>
               </div>
@@ -718,14 +727,14 @@ export function CopilotDrawer({
           aria-labelledby="tab-audit"
           className="p-4 flex flex-col gap-2.5 max-h-[620px] overflow-y-auto bg-[#FFFFFF]"
         >
-          <p className="text-xs font-semibold text-[#111111]">
+          <p className="text-xs font-semibold text-[#000000]">
             Immutable Zero-PII &amp; officer decision log for {cluster.id}:
           </p>
           <ul className="flex flex-col gap-2">
             {clusterAudits.map((entry) => (
               <li
                 key={entry.id}
-                className="p-3 rounded-lg bg-[#F4F7FC] border border-[#BFD4F7] text-xs flex flex-col gap-1"
+                className="p-3 rounded-lg bg-[#FFFFFF] border border-[#D6E2F5] text-xs flex flex-col gap-1"
               >
                 <div className="flex items-center justify-between text-[11px] text-[#000000]">
                   <span className="px-2 py-0.5 rounded bg-[#0B3D91] text-[#FFFFFF] font-bold">
@@ -740,7 +749,7 @@ export function CopilotDrawer({
                     IST
                   </span>
                 </div>
-                <p className="text-[#111111] leading-relaxed">{entry.summary}</p>
+                <p className="text-[#000000] leading-relaxed">{entry.summary}</p>
               </li>
             ))}
           </ul>
@@ -748,7 +757,7 @@ export function CopilotDrawer({
       )}
 
       {/* Sticky Blue-Tint Governance Footer */}
-      <footer className="mt-auto bg-[#EBF2FF] border-t-2 border-[#0B3D91] px-4 py-2.5 flex items-center gap-2">
+      <footer className="mt-auto bg-[#F2F6FD] border-t-2 border-[#0B3D91] px-4 py-2.5 flex items-center gap-2">
         <Info className="w-4 h-4 text-[#0B3D91] shrink-0" aria-hidden="true" />
         <p className="text-[11.5px] leading-4 text-[#000000] font-bold">
           Advisory Only • Human-in-the-loop governance • No automated adverse action

@@ -48,7 +48,7 @@ export function GovernanceAuditView({
                 ? 'शासन, गोपनीयता एवं ऑडिट लॉग'
                 : 'Governance & Immutable Audit Log'}
             </h1>
-            <p className="text-[13px] font-medium text-[#111111]">
+            <p className="text-[13px] font-medium text-[#000000]">
               Every AI clustering step, PII scrub, and officer decision is logged with
               advisory-only verification.
             </p>
@@ -61,7 +61,7 @@ export function GovernanceAuditView({
             exportAuditLogToCsv(filtered);
             onExportCsv?.(filtered.length);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#072B6B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#0B3D91] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] transition-colors"
         >
           <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Export Audit CSV</span>
@@ -81,7 +81,7 @@ export function GovernanceAuditView({
 
       {/* Filter Bar + Audit Table */}
       <article className="dpi-card overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#BFD4F7] flex flex-wrap items-center justify-between gap-3 bg-[#EBF2FF]">
+        <div className="px-5 py-3.5 border-b border-[#D6E2F5] flex flex-wrap items-center justify-between gap-3 bg-[#F2F6FD]">
           <span className="font-display text-sm font-bold text-[#000000]">
             Audit Events ({filtered.length})
           </span>
@@ -106,7 +106,7 @@ export function GovernanceAuditView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#BFD4F7] bg-[#F4F7FC] text-xs font-bold text-[#000000]">
+              <tr className="border-b border-[#D6E2F5] bg-[#FFFFFF] text-xs font-bold text-[#000000]">
                 <th className="py-3 px-4">ID</th>
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Action</th>
@@ -115,13 +115,13 @@ export function GovernanceAuditView({
                 <th className="py-3 px-4 text-right">PII Masked</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#BFD4F7] text-[13px] bg-[#FFFFFF]">
+            <tbody className="divide-y divide-[#D6E2F5] text-[13px] bg-[#FFFFFF]">
               {filtered.map((entry) => (
-                <tr key={entry.id} className="hover:bg-[#EBF2FF]/50">
+                <tr key={entry.id} className="hover:bg-[#F2F6FD]/50">
                   <td className="py-3 px-4 font-mono text-xs font-bold text-[#000000] whitespace-nowrap">
                     {entry.id}
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs font-semibold text-[#111111] whitespace-nowrap tabular-nums">
+                  <td className="py-3 px-4 font-mono text-xs font-semibold text-[#000000] whitespace-nowrap tabular-nums">
                     {new Date(entry.timestamp).toLocaleString('en-IN', {
                       month: 'short',
                       day: 'numeric',
@@ -139,11 +139,11 @@ export function GovernanceAuditView({
                   <td className="py-3 px-4 text-xs font-bold text-[#000000] whitespace-nowrap">
                     {entry.clusterId}
                   </td>
-                  <td className="py-3 px-4 text-xs font-medium text-[#111111] max-w-md">
+                  <td className="py-3 px-4 text-xs font-medium text-[#000000] max-w-md">
                     {entry.summary}
                   </td>
                   <td className="py-3 px-4 text-right font-mono text-xs font-bold tabular-nums">
-                    <span className="px-2 py-0.5 rounded bg-[#EAF7EF] border border-[#9EDBB5] text-[#000000]">
+                    <span className="px-2 py-0.5 rounded bg-[#EAF7EF] border border-[#D6E2F5] text-[#000000]">
                       {entry.piiRedactedCount}
                     </span>
                   </td>

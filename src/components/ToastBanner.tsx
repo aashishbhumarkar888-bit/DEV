@@ -16,10 +16,10 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
 
   const toneStyles =
     toast.tone === 'green'
-      ? 'bg-[#046A38] border-[#03522B] text-[#FFFFFF]'
+      ? 'bg-[#046A38] border-[#046A38] text-[#FFFFFF]'
       : toast.tone === 'orange'
-      ? 'bg-[#D95300] border-[#B84400] text-[#FFFFFF]'
-      : 'bg-[#0B3D91] border-[#072B6B] text-[#FFFFFF]';
+      ? 'bg-[#D95300] border-[#D95300] text-[#FFFFFF]'
+      : 'bg-[#0B3D91] border-[#0B3D91] text-[#FFFFFF]';
 
   const Icon = toast.tone === 'green' ? CheckCircle2 : Info;
 

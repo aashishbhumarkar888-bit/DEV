@@ -52,7 +52,7 @@ export function HollowClosureAuditView({
                 ? 'हॉलो-क्लोज़र ऑडिट (14-दिवसीय पुनरावृत्ति)'
                 : 'Hollow-Closure Audit (14-Day Reopen Telemetry)'}
             </h1>
-            <p className="text-[13px] font-medium text-[#111111]">
+            <p className="text-[13px] font-medium text-[#000000]">
               Comparing CM Portal raw closure rate ({metrics.rawClosureRatePct.toFixed(1)}%)
               against verified non-repeat resolution ({metrics.verifiedResolutionRatePct.toFixed(1)}%).
             </p>
@@ -72,7 +72,7 @@ export function HollowClosureAuditView({
                 data={metrics.byDistrict}
                 margin={{ top: 10, right: 16, left: -12, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#BFD4F7" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#D6E2F5" />
                 <XAxis dataKey="district" tick={{ fontSize: 12, fill: '#000000', fontWeight: 600 }} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#000000', fontWeight: 600 }} />
                 <Tooltip
@@ -116,13 +116,13 @@ export function HollowClosureAuditView({
             {scopedWards.map((w) => (
               <div
                 key={`${w.district}-${w.ward}`}
-                className="rounded-lg border border-[#BFD4F7] bg-[#F4F7FC] p-3 flex items-center justify-between gap-2"
+                className="rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] p-3 flex items-center justify-between gap-2"
               >
                 <div>
                   <p className="text-sm font-bold text-[#000000]">
                     {w.ward}, {w.district}
                   </p>
-                  <p className="text-xs font-medium text-[#111111] tabular-nums">
+                  <p className="text-xs font-medium text-[#000000] tabular-nums">
                     {w.reopenedCount} reopened out of {w.totalTickets} tickets
                   </p>
                 </div>
@@ -131,7 +131,7 @@ export function HollowClosureAuditView({
                     w.hollowRatePct >= 30
                       ? 'bg-[#D95300] text-[#FFFFFF]'
                       : w.hollowRatePct > 0
-                      ? 'bg-[#FFF2E8] text-[#000000] border border-[#FFBA8A]'
+                      ? 'bg-[#FFF2E8] text-[#000000] border border-[#D6E2F5]'
                       : 'bg-[#046A38] text-[#FFFFFF]'
                   }`}
                 >
@@ -145,7 +145,7 @@ export function HollowClosureAuditView({
 
       {/* Reopened / Repeat Tickets Table */}
       <article className="dpi-card overflow-hidden">
-        <header className="px-5 py-4 border-b border-[#BFD4F7] flex items-center justify-between bg-[#EBF2FF]">
+        <header className="px-5 py-4 border-b border-[#D6E2F5] flex items-center justify-between bg-[#F2F6FD]">
           <h2 className="font-display text-base font-bold text-[#000000]">
             Reopened &amp; 14-Day Repeat Grievances ({scopedTickets.length})
           </h2>
@@ -153,7 +153,7 @@ export function HollowClosureAuditView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#BFD4F7] bg-[#F4F7FC] text-xs font-bold text-[#000000]">
+              <tr className="border-b border-[#D6E2F5] bg-[#FFFFFF] text-xs font-bold text-[#000000]">
                 <th className="py-3 px-4">Ticket ID</th>
                 <th className="py-3 px-4">District • Ward</th>
                 <th className="py-3 px-4">Zero-PII Grievance Text</th>
@@ -161,9 +161,9 @@ export function HollowClosureAuditView({
                 <th className="py-3 px-4 text-right">Cluster</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#BFD4F7] text-[13px] bg-[#FFFFFF]">
+            <tbody className="divide-y divide-[#D6E2F5] text-[13px] bg-[#FFFFFF]">
               {scopedTickets.map((t) => (
-                <tr key={t.id} className="hover:bg-[#EBF2FF]/50">
+                <tr key={t.id} className="hover:bg-[#F2F6FD]/50">
                   <td className="py-3 px-4 font-mono text-xs font-bold text-[#000000] whitespace-nowrap">
                     #{t.id}
                   </td>
@@ -182,7 +182,7 @@ export function HollowClosureAuditView({
                     <button
                       type="button"
                       onClick={() => onInspectCluster(t.clusterId)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#072B6B] transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#0B3D91] transition-colors"
                     >
                       Inspect in Copilot
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

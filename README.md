@@ -43,6 +43,8 @@ NivaranIQ 181 shifts operations from ticket-chasing to **preventive root-cause e
 ### AI Synthesis & Deterministic Fallback Flow
 - All `@google/genai` calls execute strictly server-side using `process.env.GEMINI_API_KEY` and structured JSON output (`responseMimeType: "application/json"`), wrapped in a 10-second timeout.
 - If `GEMINI_API_KEY` is unconfigured, rate-limited (`429`), or times out, the server transparently invokes a **deterministic bilingual synthesis fallback** (`engineMode: "deterministic-fallback"`) so officers never experience crashes or empty screens.
+- Out-of-scope departments, individual filing/status requests, rejected diagnoses, and application errors surface a user-clicked official CM Helpline 181 handoff; the workspace never redirects automatically or forwards complaint text in a URL.
+- A workspace error boundary offers reload, official portal, and Call 181 recovery options.
 
 ### Local Run & Verification Commands
 ```bash

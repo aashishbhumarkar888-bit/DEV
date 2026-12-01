@@ -101,7 +101,7 @@ export function TrendAlertsView({
                 ? 'वेग आधारित ट्रेंड अलर्ट एवं स्पाइक मॉनिटर'
                 : 'Velocity-Based Trend Alerts (Surge Monitor)'}
             </h1>
-            <p className="text-[13px] font-medium text-[#111111]">
+            <p className="text-[13px] font-medium text-[#000000]">
               {activeRangeMeta.windowLabel} grievance volume acceleration ({periodTotalVolume}{' '}
               total calls logged) across 5 MP pilot districts.
             </p>
@@ -129,7 +129,7 @@ export function TrendAlertsView({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] ${
                   active
                     ? 'bg-[#0B3D91] text-[#FFFFFF]'
-                    : 'bg-[#FFFFFF] text-[#000000] hover:bg-[#EBF2FF]'
+                    : 'bg-[#FFFFFF] text-[#000000] hover:bg-[#F2F6FD]'
                 }`}
               >
                 {language === 'hi' ? opt.labelHi : opt.labelEn}
@@ -146,7 +146,7 @@ export function TrendAlertsView({
             {activeRangeMeta.windowLabel} District Grievance Velocity Trend ({chartSeries[0]?.day}{' '}
             – {chartSeries[chartSeries.length - 1]?.day})
           </h2>
-          <span className="px-2.5 py-0.5 rounded-full bg-[#EBF2FF] border border-[#BFD4F7] text-xs font-bold text-[#000000] tabular-nums">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#F2F6FD] border border-[#D6E2F5] text-xs font-bold text-[#000000] tabular-nums">
             {chartSeries.length} Daily Checkpoints
           </span>
         </div>
@@ -157,7 +157,7 @@ export function TrendAlertsView({
               data={chartSeries}
               margin={{ top: 10, right: 16, left: -12, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#BFD4F7" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#D6E2F5" />
               <XAxis
                 dataKey="day"
                 tick={{ fontSize: 11, fill: '#000000', fontWeight: 600 }}
@@ -201,7 +201,7 @@ export function TrendAlertsView({
                 dataKey="gwalior"
                 name="Gwalior"
                 stroke="#0B3D91"
-                fill="#EBF2FF"
+                fill="#F2F6FD"
                 strokeWidth={2.2}
                 isAnimationActive={false}
               />
@@ -235,7 +235,7 @@ export function TrendAlertsView({
                 {alert.district} • {alert.ward}
               </span>
               <div className="flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF2E8] border border-[#FFBA8A] text-[#000000] text-[11px] font-bold tabular-nums">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF2E8] border border-[#D6E2F5] text-[#000000] text-[11px] font-bold tabular-nums">
                   <Flame className="w-3 h-3 text-[#D95300]" aria-hidden="true" />
                   Predictive Risk {alert.predictiveProbabilityPct}%
                 </span>
@@ -249,7 +249,7 @@ export function TrendAlertsView({
               {language === 'hi' ? alert.titleHi : alert.titleEn}
             </h2>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#111111] tabular-nums">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#000000] tabular-nums">
               <span>{alert.periodTicketVolume} Est. Period Tickets</span>
               <span aria-hidden="true">•</span>
               <span>{alert.repeatDensityPct}% 14d Repeat Density</span>
@@ -257,11 +257,11 @@ export function TrendAlertsView({
               <span>{alert.hollowClosureRisk} Hollow-Closure Risk</span>
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-[#BFD4F7]">
+            <div className="flex justify-end pt-2 border-t border-[#D6E2F5]">
               <button
                 type="button"
                 onClick={() => onInspectCluster(alert.clusterId)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#072B6B] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0B3D91] text-[#FFFFFF] text-xs font-bold hover:bg-[#0B3D91] transition-colors"
               >
                 <span>Inspect in Copilot</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

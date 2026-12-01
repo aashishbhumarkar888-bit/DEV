@@ -54,12 +54,11 @@ export function Header({
 
   return (
     <div className="sticky top-0 z-30 flex flex-col">
-      {/* Top 4px National Tricolor Strip (#FF671F | #FFFFFF | #046A38) */}
-      <div className="h-[4px] w-full dpi-tricolor-bar shrink-0" aria-hidden="true" />
+      <div className="h-[3px] w-full dpi-tricolor-bar shrink-0" aria-hidden="true" />
 
-      {/* Layer 1: GIGW Government Utility Strip (#072B6B, White text, 34px) */}
-      <div className="min-h-[34px] bg-[#072B6B] text-[#FFFFFF] text-xs px-3 sm:px-5 lg:px-7 py-1 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="h-7 shrink-0 overflow-x-auto bg-[#0B3D91] px-3 text-[#FFFFFF] sm:px-5 lg:px-7">
+        <div className="flex h-full min-w-max items-center justify-between gap-4 text-[10px]">
+          <div className="flex items-center gap-2 min-w-0">
           <svg
             viewBox="0 0 24 24"
             className="w-4 h-4 shrink-0"
@@ -80,22 +79,30 @@ export function Header({
           <span className="font-[family-name:var(--font-devanagari)] font-semibold text-[#FFFFFF] truncate">
             मध्य प्रदेश शासन <span className="mx-1">|</span>{' '}
             <span className="font-sans font-semibold text-[#FFFFFF]">
-              Government of Madhya Pradesh • CM Helpline 181
+              CM Helpline 181 • Govt. of MP
             </span>
           </span>
-        </div>
+          </div>
 
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 ml-auto">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <a
+            href="https://cmhelpline.mp.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#FFFFFF] underline-offset-2 hover:underline whitespace-nowrap"
+          >
+            Official 181 Portal ↗
+          </a>
           <a
             href="#main-content"
-            className="hidden sm:inline-block text-[11px] font-semibold text-[#FFFFFF] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] rounded px-1 whitespace-nowrap"
+            className="inline-block font-semibold text-[#FFFFFF] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#FF671F] rounded px-1 whitespace-nowrap"
           >
-            {language === 'hi' ? 'मुख्य सामग्री पर जाएं' : 'Skip to Main Content'}
+            {language === 'hi' ? 'मुख्य सामग्री पर जाएं' : 'Skip to Content'}
           </a>
 
           {/* GIGW Font-Scale Controls */}
           <div
-            className="hidden sm:inline-flex items-center rounded border border-[#FFFFFF]/40 overflow-hidden"
+            className="inline-flex items-center rounded border border-[#FFFFFF]/40 overflow-hidden"
             role="group"
             aria-label="Text size accessibility controls"
           >
@@ -117,7 +124,7 @@ export function Header({
                   className={`px-2 py-0.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] ${
                     active
                       ? 'bg-[#FFFFFF] text-[#000000]'
-                      : 'bg-[#072B6B] text-[#FFFFFF] hover:bg-[#0B3D91]'
+                      : 'bg-[#0B3D91] text-[#FFFFFF] hover:bg-[#0B3D91]'
                   }`}
                 >
                   {btn.label}
@@ -139,7 +146,7 @@ export function Header({
               className={`px-2 py-0.5 rounded-[3px] text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] ${
                 language === 'en'
                   ? 'bg-[#FFFFFF] text-[#000000]'
-                  : 'text-[#FFFFFF] hover:bg-[#072B6B]'
+                  : 'text-[#FFFFFF] hover:bg-[#0B3D91]'
               }`}
             >
               EN
@@ -151,7 +158,7 @@ export function Header({
               className={`px-2 py-0.5 rounded-[3px] font-[family-name:var(--font-devanagari)] text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] ${
                 language === 'hi'
                   ? 'bg-[#FFFFFF] text-[#000000]'
-                  : 'text-[#FFFFFF] hover:bg-[#072B6B]'
+                  : 'text-[#FFFFFF] hover:bg-[#0B3D91]'
               }`}
             >
               हिंदी
@@ -161,16 +168,16 @@ export function Header({
           {/* Solid India Green Zero-PII Active Pill */}
           <span
             role="status"
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#046A38] border border-[#FFFFFF]/30 text-[#FFFFFF] text-[11px] font-bold whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#046A38] border border-[#FFFFFF]/30 text-[#FFFFFF] text-[11px] font-bold whitespace-nowrap"
           >
             <span className="w-2 h-2 rounded-full bg-[#FFFFFF]" aria-hidden="true" />
             <span>{language === 'hi' ? 'जीरो-PII सक्रिय' : 'Zero-PII Active'}</span>
           </span>
+          </div>
         </div>
       </div>
 
-      {/* Layer 2: Sovereign White Masthead (#FFFFFF, 64px, border-b-2 #0B3D91) — Nav ALWAYS visible from md: (768px+) */}
-      <header className="min-h-[64px] bg-[#FFFFFF] text-[#000000] border-b-2 border-[#0B3D91] px-3 sm:px-5 lg:px-7 flex items-center justify-between gap-2 lg:gap-4">
+      <header className="h-14 bg-[#FFFFFF] text-[#000000] border-b border-[#D6E2F5] px-3 sm:px-5 lg:px-7 flex items-center justify-between gap-2 lg:gap-4">
         {/* Brand Lockup */}
         <div className="flex items-center gap-2.5 shrink-0">
           <button
@@ -178,7 +185,7 @@ export function Header({
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border-2 border-[#0B3D91] bg-[#FFFFFF] text-[#000000] hover:bg-[#EBF2FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91]"
+            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#D6E2F5] bg-[#FFFFFF] text-[#000000] hover:bg-[#F2F6FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -216,7 +223,7 @@ export function Header({
               <span className="block font-display text-base lg:text-lg font-extrabold tracking-tight text-[#000000] whitespace-nowrap">
                 NivaranIQ 181
               </span>
-              <span className="hidden xl:block font-[family-name:var(--font-devanagari)] text-[11px] font-semibold text-[#111111] whitespace-nowrap">
+              <span className="hidden xl:block font-[family-name:var(--font-devanagari)] text-[11px] font-semibold text-[#000000] whitespace-nowrap">
                 {language === 'hi'
                   ? 'निवारणIQ • जन-शिकायत मूल-कारण विश्लेषण'
                   : 'निवारणIQ • Grievance Root-Cause Intelligence'}
@@ -228,7 +235,7 @@ export function Header({
         {/* Center: 4 Clean Horizontal Tabs — ALWAYS Visible on md: (768px+) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-stretch gap-0.5 lg:gap-1 h-[64px]"
+          className="hidden md:flex items-stretch gap-0.5 lg:gap-1 h-full"
         >
           {navItems.map((item) => {
             const active = activeView === item.id;
@@ -239,7 +246,7 @@ export function Header({
                 onClick={() => onSelectView(item.id)}
                 aria-current={active ? 'page' : undefined}
                 className={`relative px-2 lg:px-4 flex items-center gap-1 lg:gap-1.5 text-[11.5px] lg:text-[13.5px] font-bold text-[#000000] whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] focus-visible:ring-inset ${
-                  active ? 'bg-[#EBF2FF]' : 'bg-[#FFFFFF] hover:bg-[#F4F7FC]'
+                  active ? 'bg-[#F2F6FD]' : 'bg-[#FFFFFF] hover:bg-[#FFFFFF]'
                 }`}
               >
                 <span>{language === 'hi' ? item.labelHi : item.labelEn}</span>
@@ -267,13 +274,13 @@ export function Header({
             aria-label={
               language === 'hi' ? '181 शिकायत सिमुलेट करें' : 'Simulate 181 Complaint'
             }
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 lg:px-4 py-2 rounded-lg bg-[#D95300] hover:bg-[#B84400] text-[#FFFFFF] text-xs lg:text-[13px] font-bold shadow-[0_2px_8px_rgba(217,83,0,0.28)] hover:-translate-y-0.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] focus-visible:ring-offset-2 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 lg:px-4 py-2 rounded-md bg-[#D95300] text-[#FFFFFF] text-xs lg:text-[13px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] focus-visible:ring-offset-2 whitespace-nowrap"
           >
             <Plus className="w-4 h-4 text-[#FFFFFF] shrink-0" aria-hidden="true" />
-            <span className="hidden lg:inline">
-              {language === 'hi' ? '181 शिकायत सिमुलेट करें' : 'Simulate 181 Complaint'}
+            <span className="hidden md:inline">
+              {language === 'hi' ? 'सिमुलेट 181' : 'Simulate 181'}
             </span>
-            <span className="lg:hidden">181</span>
+            <span className="md:hidden">181</span>
           </button>
         </div>
       </header>
@@ -315,7 +322,7 @@ export function Header({
 
       {/* Compact District Bar for Sub-Views (Command Center embeds switcher in Royal Blue Hero Banner) */}
       {activeView !== 'command-center' && (
-        <div className="min-h-[48px] bg-[#FFFFFF] border-b border-[#BFD4F7] px-3 sm:px-5 lg:px-7 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="min-h-[48px] bg-[#FFFFFF] border-b border-[#D6E2F5] px-3 sm:px-5 lg:px-7 py-2 flex flex-wrap items-center justify-between gap-2">
           <div
             role="group"
             aria-label="Filter by Madhya Pradesh pilot district"
@@ -333,7 +340,7 @@ export function Header({
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D91] ${
                     active
                       ? 'bg-[#0B3D91] text-[#FFFFFF] border-[#0B3D91]'
-                      : 'bg-[#FFFFFF] text-[#000000] border-[#0B3D91] hover:bg-[#EBF2FF]'
+                      : 'bg-[#FFFFFF] text-[#000000] border-[#0B3D91] hover:bg-[#F2F6FD]'
                   }`}
                 >
                   <span>
@@ -347,7 +354,7 @@ export function Header({
                     className={`px-1.5 rounded text-[10.5px] font-bold tabular-nums ${
                       active
                         ? 'bg-[#FFFFFF] text-[#000000]'
-                        : 'bg-[#EBF2FF] text-[#000000] border border-[#BFD4F7]'
+                        : 'bg-[#F2F6FD] text-[#000000] border border-[#D6E2F5]'
                     }`}
                   >
                     {count}
@@ -372,7 +379,7 @@ export function Header({
                   ? 'वार्ड, कारण या हिंदी खोजें...'
                   : 'Search ward, cause, or हिंदी...'
               }
-              className="w-full rounded-lg border border-[#0B3D91] bg-[#FFFFFF] pl-8 pr-3 py-1.5 text-xs font-medium text-[#000000] placeholder:text-[#111111]/70 focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
+              className="w-full rounded-lg border border-[#0B3D91] bg-[#FFFFFF] pl-8 pr-3 py-1.5 text-xs font-medium text-[#000000] placeholder:text-[#000000]/70 focus:ring-2 focus:ring-[#0B3D91]/25 focus:outline-none"
             />
           </label>
         </div>

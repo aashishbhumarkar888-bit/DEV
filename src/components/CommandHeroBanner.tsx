@@ -24,7 +24,7 @@ export function CommandHeroBanner({
   return (
     <section
       aria-label="NivaranIQ 181 Command Overview"
-      className="relative overflow-hidden rounded-2xl dpi-hero-gradient text-[#FFFFFF] px-5 lg:px-6 py-4 lg:py-5 shadow-[0_8px_24px_rgba(7,43,107,0.22)] animate-fade-slide-up"
+      className="relative overflow-hidden rounded-2xl dpi-hero-gradient text-[#FFFFFF] px-5 lg:px-6 py-4 lg:py-5 shadow-[0_8px_24px_rgba(11,61,145,0.22)] animate-fade-slide-up"
     >
       {/* Subtle Geometric Lattice SVG Overlay (Bhashini DPI Signature Texture) */}
       <svg
@@ -100,7 +100,7 @@ export function CommandHeroBanner({
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF671F] ${
                     active
                       ? 'bg-[#D95300] text-[#FFFFFF] shadow-[0_2px_8px_rgba(217,83,0,0.4)]'
-                      : 'bg-[#FFFFFF] text-[#000000] hover:bg-[#EBF2FF]'
+                      : 'bg-[#FFFFFF] text-[#000000] hover:bg-[#F2F6FD]'
                   }`}
                 >
                   <span>
@@ -114,7 +114,7 @@ export function CommandHeroBanner({
                     className={`px-1.5 py-0.2 rounded text-[10.5px] font-extrabold tabular-nums ${
                       active
                         ? 'bg-[#FFFFFF] text-[#000000]'
-                        : 'bg-[#EBF2FF] text-[#000000] border border-[#BFD4F7]'
+                        : 'bg-[#F2F6FD] text-[#000000] border border-[#D6E2F5]'
                     }`}
                   >
                     {count}
@@ -141,7 +141,7 @@ export function CommandHeroBanner({
                   ? 'वार्ड, मूल कारण या हिंदी खोजें...'
                   : 'Search ward, root cause, हिंदी...'
               }
-              className="w-full rounded-lg border-2 border-[#FFFFFF] bg-[#FFFFFF] pl-9 pr-3 py-1.5 text-xs sm:text-[13px] font-semibold text-[#000000] placeholder:text-[#111111]/70 focus:border-[#FF671F] focus:outline-none"
+              className="w-full rounded-lg border-2 border-[#FFFFFF] bg-[#FFFFFF] pl-9 pr-3 py-1.5 text-xs sm:text-[13px] font-semibold text-[#000000] placeholder:text-[#000000]/70 focus:border-[#FF671F] focus:outline-none"
             />
           </label>
         </div>
