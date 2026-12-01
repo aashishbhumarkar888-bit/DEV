@@ -1,0 +1,5 @@
+[build]
+  # Install dependencies (including devDependencies such as Vite) before building,
+  # so the build works even when the environment has not pre-installed node_modules.
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
